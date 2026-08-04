@@ -1,0 +1,27 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+
+# WordPress core & non-custom content (this repo tracks custom theme/plugin code only)
+/wp-admin/
+/wp-includes/
+/*.php
+!wp-content/**/*.php
+wp-content/uploads/
+wp-content/upgrade/
+wp-content/cache/
+wp-content/plugins/*
+!wp-content/plugins/.gitkeep
+wp-config.php
+
+# Logs
+*.log
+
+# Claude Code
+.claude/
+CLAUDE.md
+CLAUDE.local.md
