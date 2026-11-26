@@ -25,3 +25,6 @@ wp-config.php
 .claude/
 CLAUDE.md
 CLAUDE.local.md
+
+# Riferimenti di design (mockup PDF e immagini), solo in locale
+pdf_pagine/
