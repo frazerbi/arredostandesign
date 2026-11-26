@@ -19,6 +19,11 @@ body.has-design-system :where(#{$pagina}) {
   h2 { @include text-style("titolo-m"); }
   h3 { @include text-style("paragrafo-l"); }
   h4, h5, h6 { @include text-style("paragrafo-forte"); }
+
+  // Widget Titolo con tag HTML "p" (es. il testo accanto al titolo della
+  // hero): testo corrente, non l'interlinea 1 dei titoli di Elementor.
+  // Con una classe .ts-* vince la classe.
+  p.elementor-heading-title { @include text-style("paragrafo"); }
 }
 
 // Classi opzionali da aggiungere in Elementor (Avanzate → Classi CSS):
@@ -30,5 +35,29 @@ body.has-design-system :where(#{$pagina}) {
   .ts-#{$name} .elementor-heading-title,
   .ts-#{$name} p {
     @include text-style($name, true);
+  }
+}
+
+// Rientro "a scalare" del titolo della sezione contatti nel mockup ("DA
+// UN'IDEA, / A UNO SPAZIO", con "Parlaci del tuo progetto…" sotto la seconda
+// riga). Classi sul widget (Avanzate → Classi CSS), misura in
+// --theme-rientro:
+// - rientro-a-capo: la prima riga resta al margine, le altre rientrano (per
+//   andare a capo dove si vuole, <br> nel testo del titolo);
+// - rientro: tutto il testo del widget rientra; su mobile no (scelta
+//   2026-11-26): "Parlaci del tuo progetto," (305px a 28) con il rientro non
+//   sta in una riga sotto i 390 di larghezza e andrebbe su 3 righe.
+// Sul figlio diretto del widget (il titolo o il contenitore del testo), non
+// sul widget: il Padding del widget impostato nell'editor resta libero.
+body.has-design-system :where(#{$pagina}) {
+  .rientro-a-capo > * {
+    padding-inline-start: var(--theme-rientro);
+    text-indent: calc(-1 * var(--theme-rientro));
+  }
+
+  .rientro > * {
+    @media (min-width: #{$bp-mobile-max + 1px}) {
+      padding-inline-start: var(--theme-rientro);
+    }
   }
 }

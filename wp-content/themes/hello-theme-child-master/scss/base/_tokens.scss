@@ -66,6 +66,11 @@
   --theme-accordion-row:   #{fluid(20px, 44px)};
   --theme-accordion-index: #{fluid(48px, 90px)};
   --theme-accordion-split: 56.75%;
+  // Rientro dei titoli a scalare (classi rientro / rientro-a-capo, sezione
+  // contatti): nel mockup 105 per la seconda riga del titolo e 98 per il
+  // testo sotto (a occhio le lettere si allineano), qui 100; ~1em del
+  // titolo display-l anche su mobile.
+  --theme-rientro: #{fluid(42px, 100px)};
 
   // Altezza della fascia foto (classe fascia-foto, layout/_elementor.scss).
   // Nel mockup la foto è 1920×1279 (2:3 della larghezza, 66.6vw), più alta

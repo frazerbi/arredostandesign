@@ -2,11 +2,107 @@
 @use "../abstracts" as *;
 
 // ─── Form ─────────────────────────────────────────────────────────────────────
-// Widget Form di Elementor. Per ora solo l'interlinea dei campi: quella del
-// testo corrente (22/29) invece dell'1.4 di Elementor. Colori, bordi e
-// dimensione restano nelle impostazioni del widget; il pulsante Invia è in
+// Widget Form di Elementor (sezione contatti). Stile fisso, come pulsanti e
+// accordion (scelta 2026-11-26): le impostazioni di stile del widget non
+// servono e vengono battute (!important). Restano all'editor i campi stessi
+// (tipo, segnaposto, Larghezza colonna). Il pulsante Invia è in
 // _pulsanti.scss.
+// Misure dal mockup (pdf_pagine, 1920): campi senza riquadro, solo una linea
+// sotto; il nome del campo (NOME, COGNOME…) è il segnaposto, nero, sul filo
+// della linea; una riga ogni 58. Tutta l'altezza della riga è il campo, senza
+// spazio tra le righe: l'area da toccare è più grande.
+// Colori dal testo della sezione (currentColor): su una sezione scura con il
+// testo bianco anche linee e segnaposto diventano bianchi.
 
-body.has-design-system :where(#{$pagina}) .elementor-widget-form .elementor-field {
-  line-height: map.get(map.get($text-styles, "paragrafo"), lh);
+$form: "body.has-design-system :where(#{$pagina}) .elementor-widget-form";
+
+// Spazio di default tra i campi (il widget non ne ha più): tra due campi
+// affiancati (NOME e COGNOME al 50%) uno spazio tra le linee, che altrimenti
+// si toccherebbero; tra le righe 0, lo spazio è già nel campo. Elementor lo
+// costruisce con il padding dei campi e il margine negativo del contenitore:
+// qui lo stesso. Spazio tra colonne / righe impostati nel widget vincono.
+$form-gap-colonne: fluid(16px, 32px);
+
+#{$form} .elementor-form-fields-wrapper {
+  margin-inline: calc(-0.5 * #{$form-gap-colonne});
+}
+
+#{$form} .elementor-field-group {
+  padding-inline: calc(0.5 * #{$form-gap-colonne});
+}
+
+#{$form} .elementor-field-textual {
+  @include text-style("paragrafo", true);
+  min-height: 0 !important;
+  // 2 sotto: la linea di base del testo cade ~11 sopra la linea, come nel
+  // mockup; sopra quanto basta per arrivare a 58 (26 + 29 + 2 + 1), 51 su
+  // mobile.
+  padding: fluid(20px, 26px) 0 2px !important;
+  border: 0 !important;
+  border-block-end: var(--theme-border-width) solid currentColor !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: inherit !important;
+  box-shadow: none;
+}
+
+// Segnaposto dello stesso colore del testo, non il grigio del browser: nel
+// mockup fa da etichetta. opacity 1 per Firefox, che lo schiarisce.
+#{$form} .elementor-field-textual::placeholder {
+  color: inherit;
+  opacity: 1;
+}
+
+#{$form} textarea.elementor-field-textual {
+  resize: vertical;
+}
+
+// Pulsante Invia a destra, sotto il consenso.
+#{$form} .e-form__buttons {
+  justify-content: flex-end !important;
+  margin-block-start: var(--theme-space-16);
+}
+
+// ─── Consenso privacy (campo Accettazione) ────────────────────────────────────
+// Testo "nota" (17–18, interlinea 1.2), a fianco un cerchio da 20 con il
+// testo che va a capo allineato a sé stesso, non sotto il cerchio (nel
+// mockup 34 tra cerchio e testo, ~40 dall'ultima linea al consenso).
+// Selezionato: pieno lime con la spunta nera, come gli accordion aperti.
+$consenso-cerchio: 20px;
+$consenso-lh: map.get(map.get($text-styles, "nota"), lh);
+
+#{$form} .elementor-field-type-acceptance {
+  margin-block-start: var(--theme-space-24);
+}
+
+#{$form} .elementor-field-type-acceptance .elementor-field-option {
+  @include text-style("nota");
+  display: flex;
+  align-items: flex-start;
+  gap: fluid(16px, 32px);
+}
+
+#{$form} .elementor-field-type-acceptance .elementor-field-option label {
+  font: inherit !important;
+  color: inherit !important;
+}
+
+#{$form} .elementor-field-type-acceptance input[type="checkbox"] {
+  appearance: none;
+  flex: none;
+  width: $consenso-cerchio;
+  height: $consenso-cerchio;
+  // Centrato sulla prima riga del testo (em = dimensione della nota).
+  margin: calc((#{$consenso-lh} * 1em - #{$consenso-cerchio}) / 2) 0 0;
+  font-size: inherit !important;
+  border: var(--theme-border-width) solid currentColor;
+  border-radius: 50%;
+  background: transparent center / 70% no-repeat;
+  cursor: pointer;
+
+  &:checked {
+    border-color: var(--theme-border-strong);
+    background-color: var(--theme-accent);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7.5l2.5 2.5L11 4.5' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E");
+  }
 }
