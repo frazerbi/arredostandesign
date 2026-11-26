@@ -23,3 +23,58 @@
   outline: 2px solid var(--theme-border-strong);
   outline-offset: $offset;
 }
+
+// Colori di una variante di pulsante (vedi $button-variants), con l'hover.
+@mixin button-variant($variant) {
+  $v: map.get($button-variants, $variant);
+  background: map.get($v, bg) !important;
+  border-color: map.get($v, border) !important;
+  color: map.get($v, color) !important;
+
+  &:hover {
+    background: map.get($v, bg-hover) !important;
+    border-color: map.get($v, border-hover) !important;
+    color: map.get($v, color-hover) !important;
+  }
+}
+
+// Pulsante a pillola del mockup: bordo 1px, etichetta "pulsante". Compatto
+// (32px) da desktop, 44px (area di tocco) su tablet e mobile. !important per
+// battere il Kit e le impostazioni del widget: lo stile del pulsante è fisso.
+@mixin pulsante($variant: "accento") {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--theme-space-8);
+  min-height: var(--theme-touch-size);
+  padding: 0 var(--theme-space-24) !important;
+  border: var(--theme-border-width) solid !important;
+  border-radius: var(--theme-radius-pill) !important;
+  @include text-style("pulsante", true);
+  @include button-variant($variant);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
+
+  @media (min-width: #{$bp-tablet-max + 1px}) {
+    min-height: 32px;
+    padding: 0 var(--theme-space-16) !important;
+  }
+
+  .elementor-button-text {
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+  }
+}
+
+// Link dentro un testo corrente: sempre sottolineato, colore hover in hover.
+@mixin link-testo {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: var(--theme-border-width);
+  text-underline-offset: 0.15em;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--theme-text-hover);
+  }
+}

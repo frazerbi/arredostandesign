@@ -37,13 +37,41 @@ $container-max: 1140px;
 // - etichetta:  pulsanti (Helvetica 65, 1.1em, maiuscolo);
 // - menu:       voci del menu (14.4px, maiuscolo).
 // Interlinee e tracking dei titoli non sono nel Kit: da rivedere a occhio.
+// Dal mockup pdf_pagine/Pag. eventi.pdf (misure stimate dal PDF, da
+// verificare sulla pagina):
+// - paragrafo-l: paragrafo d'apertura grande ("Progettiamo e realizziamo…");
+// - paragrafo-s: testi delle schede e dei blocchi secondari;
+// - pulsante:    etichetta dei pulsanti a pillola (Company profile, Portfolio, invia).
 $text-styles: (
   "display-xl": (family: $font-display,     weight: 300, size: 100px, mobile: 40px, lh: 1),
   "display-l":  (family: $font-display,     weight: 300, size: 96px,  mobile: 47px, lh: 1.05),
   "titolo":     (family: $font-sans-medium, weight: 400, size: 68px,  mobile: 36px, lh: 1.1),
   "titolo-s":   (family: $font-sans-medium, weight: 400, size: 32px,  mobile: 24px, lh: 1.2),
+  "paragrafo-l": (family: $font-sans,       weight: 400, size: 32px,  mobile: 22px, lh: 1.2),
   "paragrafo":  (family: $font-sans,        weight: 400, size: 18px,  mobile: 17px, lh: 1.5),
+  "paragrafo-s": (family: $font-sans,       weight: 400, size: 15px,  mobile: 15px, lh: 1.45),
   "nota":       (family: $font-sans,        weight: 400, size: 14px,  mobile: 14px, lh: 1.4),
   "etichetta":  (family: $font-sans-medium, weight: 400, size: 20px,  mobile: 18px, lh: 1.2, upper: true, tracking: 0.02em),
+  "pulsante":   (family: $font-sans-medium, weight: 400, size: 13px,  mobile: 13px, lh: 1.2, upper: true, tracking: 0.04em),
   "menu":       (family: $font-sans,        weight: 500, size: 14px,  mobile: 14px, lh: 1.5, upper: true, tracking: 0.02em),
+);
+
+// Varianti dei pulsanti a pillola (mixin pulsante). Riposo e hover.
+// - accento:         pieno lime, testo nero (Company profile, Portfolio);
+// - contorno:        bordo nero su fondo chiaro (invia del form);
+// - contorno-chiaro: bordo bianco, per le sezioni nere.
+// Gli hover non sono nel mockup: scelta nel codice (2026-11-26).
+$button-variants: (
+  "accento": (
+    bg: var(--theme-accent), border: var(--theme-accent), color: var(--theme-text-default),
+    bg-hover: var(--theme-bg-inverse), border-hover: var(--theme-bg-inverse), color-hover: var(--theme-text-inverse),
+  ),
+  "contorno": (
+    bg: transparent, border: var(--theme-border-strong), color: var(--theme-text-default),
+    bg-hover: var(--theme-bg-inverse), border-hover: var(--theme-bg-inverse), color-hover: var(--theme-text-inverse),
+  ),
+  "contorno-chiaro": (
+    bg: transparent, border: var(--theme-text-inverse), color: var(--theme-text-inverse),
+    bg-hover: var(--theme-text-inverse), border-hover: var(--theme-text-inverse), color-hover: var(--theme-text-default),
+  ),
 );

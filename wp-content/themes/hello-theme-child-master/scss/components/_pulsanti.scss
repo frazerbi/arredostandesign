@@ -1,0 +1,24 @@
+@use "../abstracts" as *;
+
+// ─── Pulsanti ─────────────────────────────────────────────────────────────────
+// Pillole del mockup (pdf_pagine/Pag. eventi.pdf).
+// - Widget Pulsante: variante accento (lime); con la classe "pulsante-contorno"
+//   o "pulsante-contorno-chiaro" (Avanzate → Classi CSS) le varianti a bordo.
+// - Pulsante Invia del widget Form: variante contorno ("invia").
+// Il "Carica altri lavori" del Loop resta solo testo (style.css), non è qui.
+
+body.has-design-system .elementor-widget-button .elementor-button {
+  @include pulsante("accento");
+}
+
+body.has-design-system .elementor-widget-button.pulsante-contorno .elementor-button {
+  @include button-variant("contorno");
+}
+
+body.has-design-system .elementor-widget-button.pulsante-contorno-chiaro .elementor-button {
+  @include button-variant("contorno-chiaro");
+}
+
+body.has-design-system .elementor-widget-form .elementor-button {
+  @include pulsante("contorno");
+}

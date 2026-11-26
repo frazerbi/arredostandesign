@@ -1,0 +1,39 @@
+@use "../abstracts" as *;
+
+// ─── Paragrafi ────────────────────────────────────────────────────────────────
+// Widget Editor di testo: stile "paragrafo", una riga vuota tra i paragrafi,
+// elenchi puntati e link sottolineati. Per il paragrafo d'apertura grande o i
+// testi piccoli delle schede, classi .ts-paragrafo-l / .ts-paragrafo-s sul
+// widget (base/_typography.scss). Come per i titoli, una Tipografia impostata
+// nel widget vince su queste regole.
+
+body.has-design-system .elementor-widget-text-editor {
+  color: var(--theme-text-default);
+  @include text-style("paragrafo");
+
+  p,
+  ul,
+  ol {
+    margin-block: 0 1lh;
+  }
+
+  > :last-child,
+  > :last-child > :last-child {
+    margin-block-end: 0;
+  }
+
+  ul,
+  ol {
+    padding-inline-start: 1.2em;
+  }
+
+  b,
+  strong {
+    font-family: var(--theme-font-sans-medium);
+    font-weight: 400;
+  }
+
+  a {
+    @include link-testo;
+  }
+}
