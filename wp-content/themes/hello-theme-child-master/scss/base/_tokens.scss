@@ -76,6 +76,16 @@
   // striscia di 195px.
   --theme-altezza-fascia: clamp(20rem, 50vw, 100svh);
 
+  // Altezza minima delle colonne foto accanto al testo (classi bleed-right /
+  // bleed-left, sezione FAQ), da riusare nelle altre sezioni divise testo +
+  // foto (nell'editor: Altezza minima var(--theme-altezza-colonna-foto)).
+  // Nel mockup la foto della FAQ è 960×1173 a 1920, 61vw: qui 60vw, foto 5:6
+  // sulla metà della finestra, stesso taglio a ogni larghezza. Al massimo
+  // l'altezza della finestra, come la fascia: la sezione si vede intera.
+  // Il testo accanto può superarla (FAQ con una risposta aperta, ~870 sotto
+  // 1536): allora la colonna segue il testo.
+  --theme-altezza-colonna-foto: min(60vw, 100svh);
+
   // Larghezza massima del contenuto (vedi layout/_elementor.scss).
   --theme-container-max: #{$container-max};
 

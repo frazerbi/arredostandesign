@@ -88,18 +88,26 @@ $documento: ":is(#{$pagina}, #{$pagina} .elementor):not(.e-loop-item)";
 // Sfondo (la FAQ). La colonna esce dal margine della sezione fino al bordo
 // destro / sinistro della finestra, e in alto e in basso copre anche lo
 // spazio della sezione: la foto tocca i bordi come nel mockup.
+// Di quanto uscire: il contenitore che la contiene è centrato nella finestra
+// (sezione "In box" o "Larghezza piena", margini uguali ai lati), quindi dal
+// suo bordo a quello della finestra ci sono 50vw − 50% (le percentuali di
+// width e margin si riferiscono a quel contenitore). Oltre 1920, in "In box",
+// il testo resta nei 1640 e la foto arriva comunque al bordo.
 // Funziona se:
-// - la sezione ha padding di default (lati e sopra/sotto lasciati vuoti);
-// - i contenitori tra la sezione e la colonna non hanno padding (default);
-// - la sezione è "Larghezza piena" (in "In box", oltre 1920 resta un margine).
+// - la sezione ha padding sopra e sotto di default (lasciati vuoti);
+// - i contenitori tra la sezione e la colonna non hanno padding (default).
+// Altezza: almeno --theme-altezza-colonna-foto (base/_tokens.scss), uguale
+// per tutte le colonne foto; se il testo accanto è più alto vince il testo.
+// Un'Altezza minima impostata nell'editor vince.
 // Su mobile, dove le colonne vanno una sotto l'altra, la colonna va al vivo
-// su entrambi i lati e ha un'altezza minima (una colonna con solo lo sfondo
-// altrimenti sarebbe alta 0).
+// su entrambi i lati e ha l'altezza della fascia foto (una colonna con solo
+// lo sfondo altrimenti sarebbe alta 0).
 :where(body.has-design-system #{$pagina}) .e-con:is(.bleed-right, .bleed-left) {
-  --bleed-x: var(--theme-section-gutter);
+  --bleed-x: calc(50vw - 50%);
   --bleed-y: var(--theme-section-space);
 
   @media (min-width: #{$bp-mobile-max + 1px}) {
+    --min-height: var(--theme-altezza-colonna-foto);
     align-self: stretch;
     width: calc(var(--width) + var(--bleed-x));
     margin-block: calc(-1 * var(--bleed-y));
@@ -130,4 +138,13 @@ $documento: ":is(#{$pagina}, #{$pagina} .elementor):not(.e-loop-item)";
   :where(body.has-design-system #{$pagina}) .e-con.bleed-left {
     margin-inline-start: calc(-1 * var(--bleed-x));
   }
+}
+
+// 100vw comprende la barra di scorrimento (Windows, ~15px), che la pagina
+// invece non ha: la colonna uscirebbe di mezza barra oltre la finestra e
+// comparirebbe lo scorrimento orizzontale. La sezione taglia quel pezzo
+// (clip, non hidden: non diventa un contenitore di scorrimento e lo sticky
+// continua a funzionare).
+:where(body.has-design-system #{$documento}) > .e-con.e-parent:has(.bleed-right, .bleed-left) {
+  overflow-x: clip;
 }
