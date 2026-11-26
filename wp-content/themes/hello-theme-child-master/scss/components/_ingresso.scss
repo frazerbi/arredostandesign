@@ -5,8 +5,8 @@
 // volta sola al caricamento della pagina, senza JS né attivazione allo scroll
 // (la hero è già visibile all'apertura).
 //
-// - ingresso-maschera: il widget sale da dietro una linea fissa, il bordo
-//   inferiore del suo box (per il titolo della hero).
+// - ingresso-maschera: il titolo sale da dietro una linea fissa, la linea di
+//   base dell'ultima riga (per il widget Titolo della hero).
 // - ingresso: il widget sale di poco con una dissolvenza (testo, pulsante).
 // - ingresso-ritardo-1…4: ritardo di 1–4 passi (--ingresso-passo, 150 ms).
 //
@@ -26,6 +26,11 @@ body.has-design-system :where(#{$pagina}) :is(.ingresso, .ingresso-maschera) {
   --ingresso-ritardo: 0ms;
   // Uscita esponenziale: veloce all'inizio, si posa piano.
   --ingresso-curva: cubic-bezier(0.16, 1, 0.3, 1);
+  // Distanza della linea della maschera dal fondo del box, in em del titolo.
+  // Con interlinea 1.05 la linea di base dell'ultima riga sta a 0.31em
+  // (1920) – 0.33em (390) dal fondo, misurato: 0.3em la lascia ~1px sotto,
+  // così le curve di O e C, che scendono appena sotto la base, non si tagliano.
+  --ingresso-linea: 0.3em;
 }
 
 @for $i from 1 through 4 {
@@ -35,7 +40,9 @@ body.has-design-system :where(#{$pagina}) :is(.ingresso, .ingresso-maschera) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  body.has-design-system :where(#{$pagina}) .ingresso-maschera {
+  // Sul figlio (l'h1 del widget Titolo), non sul widget: gli em di
+  // --ingresso-linea devono essere quelli del titolo, non del testo corrente.
+  body.has-design-system :where(#{$pagina}) .ingresso-maschera > * {
     animation: ingresso-maschera var(--ingresso-durata) var(--ingresso-curva) var(--ingresso-ritardo) backwards;
   }
 
@@ -44,18 +51,20 @@ body.has-design-system :where(#{$pagina}) :is(.ingresso, .ingresso-maschera) {
   }
 }
 
-// Il ritaglio in basso è uguale allo spostamento: clip-path segue il widget
-// mentre sale, quindi la parte visibile è sempre quella sopra il bordo finale
-// del box, e il testo sembra uscire da dietro una linea ferma. Ai lati e in
-// alto il ritaglio è largo (-1em) per non tagliare apostrofi e accenti.
+// Il ritaglio in basso è lo spostamento più --ingresso-linea: clip-path segue
+// il titolo mentre sale, quindi la parte visibile è sempre quella sopra la
+// linea di base finale, e il testo sembra uscire da dietro una linea ferma.
+// Ai lati e in alto il ritaglio è largo (-1em) per non tagliare apostrofi e
+// accenti. Quello che scende sotto la base (coda della Q, J, virgole) compare
+// solo a fine animazione, quando il ritaglio si toglie.
 @keyframes ingresso-maschera {
   from {
     translate: 0 100%;
-    clip-path: inset(-1em -1em 100% -1em);
+    clip-path: inset(-1em -1em calc(100% + var(--ingresso-linea)) -1em);
   }
   to {
     translate: 0 0;
-    clip-path: inset(-1em -1em 0 -1em);
+    clip-path: inset(-1em -1em var(--ingresso-linea) -1em);
   }
 }
 
