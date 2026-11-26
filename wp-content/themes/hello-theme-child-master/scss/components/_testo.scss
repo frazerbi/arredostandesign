@@ -22,9 +22,28 @@ body.has-design-system .elementor-widget-text-editor {
     margin-block-end: 0;
   }
 
-  ul,
+  // Un paragrafo che introduce un elenco ("Prima dell'evento", "Tecnologie
+  // disponibili:") gli sta attaccato, senza riga vuota.
+  p:has(+ :is(ul, ol)) {
+    margin-block-end: 0;
+  }
+
   ol {
     padding-inline-start: 1.2em;
+  }
+
+  // Elenco puntato del mockup: "•" a filo del testo, righe successive
+  // rientrate sotto la prima parola (18px a 22).
+  ul {
+    padding-inline-start: 0.8em;
+    list-style: none;
+
+    li::before {
+      content: "•";
+      display: inline-block;
+      width: 0.8em;
+      margin-inline-start: -0.8em;
+    }
   }
 
   b,

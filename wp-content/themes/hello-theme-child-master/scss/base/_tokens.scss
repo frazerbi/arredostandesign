@@ -56,6 +56,8 @@
   // - accordion-row:  padding verticale di una riga di accordion chiusa:
   //                   righe da 110 con il titolo a 22 → 44 sopra e sotto.
   // - accordion-index: colonna del numero "01." prima del titolo, 90.
+  // - accordion-split: dove inizia il testo di una voce aperta, accanto al
+  //                   titolo: 931 su 1640 di contenuto (x 1071 a 1920).
   --theme-section-gutter:  #{fluid(20px, 140px)};
   --theme-gutter-outer:    #{fluid(20px, 72px)};
   --theme-section-space:   #{fluid(64px, 120px)};
@@ -63,6 +65,7 @@
   --theme-text-gap:        #{fluid(20px, 32px)};
   --theme-accordion-row:   #{fluid(20px, 44px)};
   --theme-accordion-index: #{fluid(48px, 90px)};
+  --theme-accordion-split: 56.75%;
 
   // Altezza della fascia foto (classe fascia-foto, layout/_elementor.scss).
   // Nel mockup la foto è 1920×1279 (2:3 della larghezza, 66.6vw), più alta
@@ -77,9 +80,12 @@
   // Forme
   --theme-radius-pill:  999px;
   --theme-border-width: 1px;   // nel PDF 0.75: sotto il pixel, qui 1
-  --theme-pill-height:  30px;  // pillole del mockup
-  --theme-pill-padding: 20px;
+  // Pulsanti: alti 44 a ogni larghezza (anche area di tocco); nel mockup
+  // erano 30, giudicati troppo piccoli (2026-11-26).
+  --theme-pill-height:  44px;
+  --theme-pill-padding: #{fluid(20px, 28px)};
   --theme-touch-size:   44px;
+  --theme-accordion-icon: 30px; // cerchio "+" degli accordion
 
   // Font: le @font-face le carica già Elementor (Font personalizzati del
   // Kit), qui solo i nomi. meta.inspect tiene le virgolette, necessarie per i

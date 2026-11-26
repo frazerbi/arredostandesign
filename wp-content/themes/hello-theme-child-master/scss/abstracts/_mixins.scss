@@ -38,25 +38,21 @@
   }
 }
 
-// Pulsante a pillola del mockup: bordo 1px, etichetta "pulsante". Alto 30px
-// da desktop come nel mockup, 44px (area di tocco) su tablet e mobile. !important per
+// Pulsante a pillola del mockup: bordo 1px, etichetta "pulsante", alto
+// --theme-pill-height (44, anche area di tocco). !important per
 // battere il Kit e le impostazioni del widget: lo stile del pulsante è fisso.
 @mixin pulsante($variant: "accento") {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--theme-space-8);
-  min-height: var(--theme-touch-size);
+  min-height: var(--theme-pill-height);
   padding: 0 var(--theme-pill-padding) !important;
   border: var(--theme-border-width) solid !important;
   border-radius: var(--theme-radius-pill) !important;
   @include text-style("pulsante", true);
   @include button-variant($variant);
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
-
-  @media (min-width: #{$bp-tablet-max + 1px}) {
-    min-height: var(--theme-pill-height);
-  }
 
   .elementor-button-text {
     font: inherit;

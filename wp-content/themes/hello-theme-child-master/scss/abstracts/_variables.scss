@@ -36,30 +36,38 @@ $container-max: 1640px;
 // Stili di testo: dimensione a 1920 / a 375, interlinea, peso.
 // Misure e interlinee desktop lette dal PDF; le dimensioni mobile non ci sono
 // (manca la tavola mobile): proposta da verificare.
-// - display-xl:      titolo della hero ("DAL CONCEPT ALL'EVENTO"), 122.6/119;
-// - display-l:       titolo della sezione contatti ("DA UN'IDEA, A UNO SPAZIO"), 94.5/91.6;
+// Interlinee dei titoli più larghe del mockup (0.97, giudicato troppo stretto,
+// 2026-11-26). In Helvetica Neue LT Std l'ascendente del font è 0.71em, pari
+// all'altezza delle maiuscole, ma le lettere tonde arrivano a 0.731em: sotto
+// 1.05 le maiuscole escono dalla riga in alto; in minuscolo a 0.97 tra
+// discendenti e ascendenti di righe vicine restano 0.05em.
+// - display-xl:      titolo della hero ("DAL CONCEPT ALL'EVENTO"), 122.6/119 nel mockup, qui 1.05;
+// - display-l:       titolo della sezione contatti ("DA UN'IDEA, A UNO SPAZIO"), 94.5/91.6 nel mockup, qui 1.05;
 // - titolo-m:        "DOMANDE FREQUENTI", il paragrafo d'apertura grande e
-//                    "Parlaci del tuo progetto", 51.5/50;
-// - paragrafo-l:     apertura della sezione scura ("Trasformiamo gli eventi…"), 27/29;
+//                    "Parlaci del tuo progetto", 51.5/50 nel mockup, qui 1.1;
+// - paragrafo-l:     apertura della sezione scura ("Trasformiamo gli eventi…"), 27/29 (1.075);
 // - paragrafo:       testo corrente, 22/29;
 // - paragrafo-forte: sottotitoli dentro gli accordion e domande FAQ, 65 Medium 22/29;
 // - etichetta:       titoli degli accordion, etichette di sezione, campi del
 //                    form, 22 maiuscolo;
-// - nota:            testo piccolo della hero e consenso privacy, 17–18
-//                    (nel PDF la hero ha interlinea 14 su 17, quasi
-//                    sovrapposta: qui 1.25);
-// - pulsante / menu: pillole e voci del menu, ~15 maiuscolo (vettorializzati
-//                    nel PDF, misurati dal render).
+// - nota:            testo piccolo della hero e consenso privacy, 17–18;
+//                    interlinea del consenso, 18/21.6 (1.2): nel PDF la hero
+//                    ha 14 su 17, quasi sovrapposta, un errore;
+// - pulsante:        etichetta delle pillole, 18 come "invia" del form nel
+//                    mockup (le altre pillole del mockup sono ~15, giudicate
+//                    troppo piccole: 2026-11-26);
+// - menu:            voci del menu, ~15 maiuscolo (vettorializzate nel PDF,
+//                    misurate dal render).
 $text-styles: (
-  "display-xl":      (family: $font-sans,        weight: 400, size: 122px, mobile: 44px, lh: 0.97, upper: true),
-  "display-l":       (family: $font-sans,        weight: 400, size: 94px,  mobile: 40px, lh: 0.97, upper: true),
-  "titolo-m":        (family: $font-sans,        weight: 400, size: 52px,  mobile: 28px, lh: 1),
-  "paragrafo-l":     (family: $font-sans,        weight: 400, size: 27px,  mobile: 20px, lh: 1.1),
+  "display-xl":      (family: $font-sans,        weight: 400, size: 122px, mobile: 44px, lh: 1.05, upper: true),
+  "display-l":       (family: $font-sans,        weight: 400, size: 94px,  mobile: 40px, lh: 1.05, upper: true),
+  "titolo-m":        (family: $font-sans,        weight: 400, size: 52px,  mobile: 28px, lh: 1.1),
+  "paragrafo-l":     (family: $font-sans,        weight: 400, size: 27px,  mobile: 20px, lh: 1.075),
   "paragrafo":       (family: $font-sans,        weight: 400, size: 22px,  mobile: 17px, lh: 1.32),
   "paragrafo-forte": (family: $font-sans-medium, weight: 400, size: 22px,  mobile: 17px, lh: 1.32),
   "etichetta":       (family: $font-sans,        weight: 400, size: 22px,  mobile: 16px, lh: 1.32, upper: true),
-  "nota":            (family: $font-sans,        weight: 400, size: 17px,  mobile: 14px, lh: 1.25),
-  "pulsante":        (family: $font-sans,        weight: 400, size: 15px,  mobile: 14px, lh: 1, upper: true),
+  "nota":            (family: $font-sans,        weight: 400, size: 17px,  mobile: 14px, lh: 1.2),
+  "pulsante":        (family: $font-sans,        weight: 400, size: 18px,  mobile: 15px, lh: 1, upper: true),
   "menu":            (family: $font-sans,        weight: 400, size: 15px,  mobile: 14px, lh: 1, upper: true),
 );
 

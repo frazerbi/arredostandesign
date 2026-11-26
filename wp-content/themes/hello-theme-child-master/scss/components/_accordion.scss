@@ -1,0 +1,209 @@
+@use "sass:map";
+@use "../abstracts" as *;
+
+// ─── Accordion ────────────────────────────────────────────────────────────────
+// Widget Accordion (nidificato) di Elementor, dal mockup
+// (pdf_pagine/Pag. eventi.pdf). Stile fisso, come i pulsanti: le impostazioni
+// Stile del widget (bordi, padding, icone, dimensione del titolo) non
+// contano. Restano all'editor il colore del titolo (Stile → Titolo →
+// Normale, es. bianco nella FAQ), la Tipografia se impostata, e il
+// padding dei contenitori interni delle voci.
+//
+// - Base (es. FAQ): domanda in paragrafo-forte, riga da 1 interlinea sopra e
+//   sotto, risposta sotto la domanda, divisori sopra ogni voce e sotto
+//   l'ultima. I divisori prendono il colore del titolo.
+// - Classe "accordion-numerato" (Avanzate → Classi CSS): righe da 110, titolo
+//   in etichetta con il numero "01." in una colonna da 90 (contato dal CSS:
+//   non scriverlo nel titolo), divisori solo sopra le voci. Da desktop il
+//   testo della voce aperta sta accanto al titolo, dal 56.75% della
+//   larghezza; su tablet e mobile sotto il titolo, allineato al testo.
+//
+// Indicatore: in fondo alla riga del titolo un cerchio da 30 (come le
+// pillole) con un "+", disegnato dal CSS (le icone del widget sono nascoste).
+// In hover e da aperto si riempie di lime, come le voci attive del menu, e il
+// "+" diventa "−". Non cambia l'altezza della riga.
+//
+// L'apertura la anima Elementor (altezza, Durata animazione nelle
+// impostazioni del widget); qui in più il testo entra in dissolvenza.
+
+// Solo gli accordion della pagina: quello del menu mobile (off-canvas
+// nell'header) resta com'è. :where() non aggiunge specificità.
+$pagina: ".elementor:not(.elementor-location-header, .elementor-location-footer, .elementor-location-popup)";
+$acc: "body.has-design-system :where(#{$pagina}) .elementor-widget-n-accordion";
+
+// Il contenitore della voce: :where() tiene la specificità a (0,2,0), così
+// un padding impostato nell'editor sul contenitore vince.
+$acc-voce: ":where(body.has-design-system #{$pagina} .elementor-widget-n-accordion .e-n-accordion-item) > .e-con.e-con";
+
+$etichetta: map.get($text-styles, "etichetta");
+
+// Colori: hover e aperto uguali al normale, così basta impostare il colore
+// Normale nell'editor (che vince su questo default).
+:where(body.has-design-system #{$pagina}) .elementor-widget-n-accordion.elementor-widget {
+  --n-accordion-title-normal-color: var(--theme-text-default);
+  --n-accordion-title-hover-color: var(--n-accordion-title-normal-color);
+  --n-accordion-title-active-color: var(--n-accordion-title-normal-color);
+  --acc-linea: var(--n-accordion-title-normal-color);
+}
+
+#{$acc} {
+  .e-n-accordion-item {
+    margin-block-end: 0;
+    border-block-start: var(--theme-border-width) solid var(--acc-linea);
+
+    &:last-child {
+      border-block-end: var(--theme-border-width) solid var(--acc-linea);
+    }
+  }
+
+  .e-n-accordion-item-title {
+    --acc-icona: var(--theme-accordion-icon);
+    --acc-segno: 12px;
+
+    gap: var(--theme-space-16);
+    padding: 1lh 0;
+    border: 0;
+    border-radius: 0;
+    @include text-style("paragrafo-forte");
+
+    // Indicatore. Il margine negativo lo fa contare come una riga di testo
+    // (1lh): la riga resta alta come senza.
+    &::after {
+      content: "";
+      flex: 0 0 var(--acc-icona);
+      height: var(--acc-icona);
+      margin-block: calc(0.5lh - var(--acc-icona) / 2);
+      margin-inline-start: auto;
+      border: var(--theme-border-width) solid currentColor;
+      border-radius: var(--theme-radius-pill);
+      background:
+        linear-gradient(currentColor 0 0) center / var(--acc-segno) var(--theme-border-width) no-repeat,
+        linear-gradient(currentColor 0 0) center / var(--theme-border-width) var(--acc-segno) no-repeat;
+      transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        background-size 0.3s ease,
+        transform 0.3s ease;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+
+    &:hover::after {
+      border-color: var(--theme-accent);
+      background-color: var(--theme-accent);
+      color: var(--theme-text-default);
+    }
+  }
+
+  .e-n-accordion-item[open] > .e-n-accordion-item-title::after {
+    border-color: var(--theme-accent);
+    background-color: var(--theme-accent);
+    background-size: var(--acc-segno) var(--theme-border-width), var(--theme-border-width) 0;
+    color: var(--theme-text-default);
+    transform: rotate(180deg);
+  }
+
+  .e-n-accordion-item-title-text {
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+  }
+
+  .e-n-accordion-item-title-icon {
+    display: none;
+  }
+
+  .e-n-accordion-item > .e-con {
+    border: 0;
+  }
+
+  .e-n-accordion-item[open] > .e-con {
+    animation: acc-apri 0.5s ease-out both;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+}
+
+#{$acc-voce} {
+  --padding-top: 0px;
+  --padding-bottom: 1lh;
+}
+
+@keyframes acc-apri {
+  from {
+    opacity: 0;
+    transform: translateY(var(--theme-space-8));
+  }
+}
+
+// ─── Variante numerata ───────────────────────────────────────────────────────
+
+#{$acc}.accordion-numerato {
+  // Altezza del titolo a interlinea 1: serve sotto per allineare il testo.
+  --acc-titolo: #{fluid(map.get($etichetta, mobile), map.get($etichetta, size))};
+
+  .e-n-accordion {
+    counter-reset: acc-voce;
+  }
+
+  .e-n-accordion-item {
+    counter-increment: acc-voce;
+
+    &:last-child {
+      border-block-end: 0;
+    }
+  }
+
+  // Interlinea 1.2 per i titoli lunghi che vanno a capo su tablet e mobile;
+  // da desktop 1 (sotto), riga da 110.
+  .e-n-accordion-item-title {
+    padding: var(--theme-accordion-row) 0;
+    @include text-style("etichetta");
+    line-height: 1.2;
+  }
+
+  .e-n-accordion-item-title-header::before {
+    content: counter(acc-voce, decimal-leading-zero) ".";
+    flex: 0 0 var(--theme-accordion-index);
+  }
+}
+
+:where(body.has-design-system #{$pagina} .elementor-widget-n-accordion.accordion-numerato .e-n-accordion-item) > .e-con.e-con {
+  --padding-bottom: var(--theme-accordion-row);
+  --padding-left: var(--theme-accordion-index);
+}
+
+// Da desktop: titolo a sinistra, testo accanto. Il JS di Elementor apre la
+// voce fino ad "altezza titolo + altezza contenuto", come se il testo stesse
+// sotto: per arrivare all'altezza giusta il contenitore resta più basso del
+// testo di quanto è alto il titolo, e il primo elemento sale della stessa
+// misura (margine negativo). Il testo parte così alla riga del titolo, con
+// la prima riga allineata (0.16em: metà dell'interlinea in più del
+// paragrafo, 1.32).
+@media (min-width: #{$bp-tablet-max + 1px}) {
+  #{$acc}.accordion-numerato {
+    .e-n-accordion-item-title {
+      width: var(--theme-accordion-split);
+      padding-inline-end: var(--theme-space-32);
+      line-height: 1;
+    }
+
+    .e-n-accordion-item > .e-con {
+      width: auto;
+      margin-inline-start: var(--theme-accordion-split);
+    }
+
+    .e-n-accordion-item > .e-con > :first-child {
+      margin-block-start: calc(-1 * (var(--theme-accordion-row) + var(--acc-titolo)) - 0.16em);
+    }
+  }
+
+  :where(body.has-design-system #{$pagina} .elementor-widget-n-accordion.accordion-numerato .e-n-accordion-item) > .e-con.e-con {
+    --padding-left: 0px;
+  }
+}

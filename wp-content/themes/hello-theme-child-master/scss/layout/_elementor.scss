@@ -9,10 +9,12 @@
 // sempre. Lo sfondo delle sezioni si imposta nell'editor, non qui.
 
 // Larghezza massima dei contenitori "In box": 1640 come nel mockup, al posto
-// dei 1140 del Kit (impostato sul body da .elementor-kit-6, che qui perde).
-// Fino a 1920 comanda il margine laterale; la Larghezza contenuto impostata
-// su un contenitore nell'editor vince ancora.
-body.has-design-system {
+// dei 1140 del Kit. Il Kit la imposta su ogni .e-con (0,1,0), quindi va
+// ridefinita lì e non sul body: div.e-con (0,1,1) vince a prescindere
+// dall'ordine dei fogli di stile, e resta sotto le classi di questo file
+// (0,2,0). Fino a 1920 comanda il margine laterale; la Larghezza contenuto
+// impostata su un contenitore nell'editor vince ancora.
+:where(body.has-design-system) div.e-con {
   --container-max-width: var(--theme-container-max);
 }
 
@@ -32,13 +34,18 @@ $documento-pagina:  ".elementor:not(.e-loop-item, .elementor-location-popup, .el
 }
 
 // Header e footer di Theme Builder, e i contenitori con la classe
-// "gutter-esterno" (Avanzate → Classi CSS: la hero, il cui testo laterale e
-// "Company profile" stanno a 72 dal bordo), usano il margine esterno. Stessa
-// specificità della regola sopra: vincono perché vengono dopo.
+// "gutter-esterno" (Avanzate → Classi CSS), usano il margine esterno (72 a
+// 1920). Stessa specificità della regola sopra: vincono perché vengono dopo.
+// Con gutter-esterno il contenuto arriva al margine esterno anche se il
+// contenitore è "In box" e la finestra supera 1920.
 :where(body.has-design-system :is(.elementor-location-header, .elementor-location-footer)) > .e-con.e-parent,
 :where(body.has-design-system) .e-con.gutter-esterno {
   --padding-left: var(--theme-gutter-outer);
   --padding-right: var(--theme-gutter-outer);
+}
+
+:where(body.has-design-system) .e-con.gutter-esterno {
+  --container-max-width: 100%;
 }
 
 // Sopra e sotto --theme-section-space, uguale per tutte le sezioni della
@@ -50,6 +57,31 @@ $documento-pagina:  ".elementor:not(.e-loop-item, .elementor-location-popup, .el
   --padding-bottom: var(--theme-section-space);
 }
 
+// Contenitori interni: padding 0 invece dei 10px di Elementor, così il
+// contenuto sta esattamente sul margine della sezione (140) anche dentro
+// colonne annidate, e le classi bleed-* sanno di quanto uscire. Solo nella
+// pagina: header e footer restano come sono. Un padding impostato
+// nell'editor vince.
+:where(body.has-design-system #{$documento-pagina}) .e-con.e-child {
+  --container-default-padding-top: 0px;
+  --container-default-padding-right: 0px;
+  --container-default-padding-bottom: 0px;
+  --container-default-padding-left: 0px;
+}
+
+// Hero: classe "sezione-hero" sulla sezione (Avanzate → Classi CSS), al
+// posto di gutter-esterno. Margine esterno ai lati (il testo e "Company
+// profile" stanno a 72 dal bordo), niente spazio sopra (lo spazio sotto
+// l'header lo dà l'Altezza minima della sezione) e 72 sotto, prima della
+// fascia foto, come nel mockup.
+:where(body.has-design-system) .e-con.sezione-hero {
+  --padding-top: 0px;
+  --padding-bottom: var(--theme-gutter-outer);
+  --padding-left: var(--theme-gutter-outer);
+  --padding-right: var(--theme-gutter-outer);
+  --container-max-width: 100%;
+}
+
 // Fascia foto a tutta larghezza (la foto sotto la hero): classe "fascia-foto"
 // sul contenitore (Avanzate → Classi CSS). Altezza minima da
 // --theme-altezza-fascia (base/_tokens.scss), niente padding sopra e sotto.
@@ -58,4 +90,53 @@ $documento-pagina:  ".elementor:not(.e-loop-item, .elementor-location-popup, .el
   --min-height: var(--theme-altezza-fascia);
   --padding-top: 0px;
   --padding-bottom: 0px;
+}
+
+// Colonna al vivo: classi "bleed-right" / "bleed-left" su una colonna
+// (contenitore interno) di una sezione, tipicamente quella con la foto come
+// Sfondo (la FAQ). La colonna esce dal margine della sezione fino al bordo
+// destro / sinistro della finestra, e in alto e in basso copre anche lo
+// spazio della sezione: la foto tocca i bordi come nel mockup.
+// Funziona se:
+// - la sezione ha padding di default (lati e sopra/sotto lasciati vuoti);
+// - i contenitori tra la sezione e la colonna non hanno padding (default);
+// - la sezione è "Larghezza piena" (in "In box", oltre 1920 resta un margine).
+// Su mobile, dove le colonne vanno una sotto l'altra, la colonna va al vivo
+// su entrambi i lati e ha un'altezza minima (una colonna con solo lo sfondo
+// altrimenti sarebbe alta 0).
+:where(body.has-design-system) .e-con:is(.bleed-right, .bleed-left) {
+  --bleed-x: var(--theme-section-gutter);
+  --bleed-y: var(--theme-section-space);
+
+  @media (min-width: #{$bp-mobile-max + 1px}) {
+    align-self: stretch;
+    width: calc(var(--width) + var(--bleed-x));
+    margin-block: calc(-1 * var(--bleed-y));
+  }
+
+  @media (max-width: $bp-mobile-max) {
+    --min-height: var(--theme-altezza-fascia);
+    width: calc(100% + 2 * var(--bleed-x));
+    margin-inline: calc(-1 * var(--bleed-x));
+
+    // Prima o ultima della sezione: tocca anche il bordo sopra / sotto, e lo
+    // spazio della sezione passa tra la foto e il testo.
+    &:first-child {
+      margin-block: calc(-1 * var(--bleed-y)) var(--bleed-y);
+    }
+
+    &:last-child {
+      margin-block: var(--bleed-y) calc(-1 * var(--bleed-y));
+    }
+  }
+}
+
+@media (min-width: #{$bp-mobile-max + 1px}) {
+  :where(body.has-design-system) .e-con.bleed-right {
+    margin-inline-end: calc(-1 * var(--bleed-x));
+  }
+
+  :where(body.has-design-system) .e-con.bleed-left {
+    margin-inline-start: calc(-1 * var(--bleed-x));
+  }
 }
