@@ -75,11 +75,13 @@ $text-styles: (
 // - accento:         pieno lime, testo nero (Company profile, Portfolio);
 // - contorno:        bordo nero su fondo chiaro (invia del form);
 // - contorno-chiaro: bordo bianco, per le sezioni scure.
-// Gli hover non sono nel mockup: scelta nel codice (2026-11-26).
+// Gli hover non sono nel mockup: scelta nel codice (2026-11-26). L'accento in
+// hover tiene il bordo lime: su una sezione scura (#040603, come il fondo
+// dell'hover) la pillola resta visibile come contorno lime.
 $button-variants: (
   "accento": (
     bg: var(--theme-accent), border: var(--theme-accent), color: var(--theme-text-default),
-    bg-hover: var(--theme-bg-inverse), border-hover: var(--theme-bg-inverse), color-hover: var(--theme-text-inverse),
+    bg-hover: var(--theme-bg-inverse), border-hover: var(--theme-accent), color-hover: var(--theme-text-inverse),
   ),
   "contorno": (
     bg: transparent, border: var(--theme-border-strong), color: var(--theme-text-default),
@@ -90,3 +92,11 @@ $button-variants: (
     bg-hover: var(--theme-text-inverse), border-hover: var(--theme-text-inverse), color-hover: var(--theme-text-default),
   ),
 );
+
+// Il contenuto della pagina: <main class="site-main"> del template di Hello,
+// o il template "single" del Theme Builder. Tutto il design system vale solo
+// qui dentro: header, footer e popup del Theme Builder stanno fuori e
+// restano uguali a quelli delle altre pagine del sito.
+// Da usare sempre dentro :where(), che non aggiunge specificità: così le
+// impostazioni dell'editor continuano a vincere come prima.
+$pagina: ":is(.site-main, .elementor-location-single)";

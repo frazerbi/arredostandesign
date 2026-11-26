@@ -8,61 +8,52 @@
 // 0,3,0): un valore impostato nell'editor (anche 0, e per breakpoint) vince
 // sempre. Lo sfondo delle sezioni si imposta nell'editor, non qui.
 
+// Tutto solo nel contenuto della pagina ($pagina): header e footer restano
+// come nelle altre pagine del sito.
+
 // Larghezza massima dei contenitori "In box": 1640 come nel mockup, al posto
 // dei 1140 del Kit. Il Kit la imposta su ogni .e-con (0,1,0), quindi va
 // ridefinita lì e non sul body: div.e-con (0,1,1) vince a prescindere
 // dall'ordine dei fogli di stile, e resta sotto le classi di questo file
 // (0,2,0). Fino a 1920 comanda il margine laterale; la Larghezza contenuto
 // impostata su un contenitore nell'editor vince ancora.
-:where(body.has-design-system) div.e-con {
+:where(body.has-design-system #{$pagina}) div.e-con {
   --container-max-width: var(--theme-container-max);
 }
 
 // Sezioni: i contenitori radice (.e-con.e-parent, quelli al primo livello di
 // un documento Elementor); i contenitori interni sono .e-child e non
-// c'entrano. Esclusi i documenti che non sono sezioni: le card dei Loop Grid
-// (.e-loop-item) e i popup.
-$documento:         ".elementor:not(.e-loop-item, .elementor-location-popup)";
-$documento-pagina:  ".elementor:not(.e-loop-item, .elementor-location-popup, .elementor-location-header, .elementor-location-footer)";
+// c'entrano. Il documento è la pagina dentro <main>, o il template single
+// stesso e i documenti dentro di esso. Escluse le card dei Loop Grid
+// (.e-loop-item), che non sono sezioni.
+$documento: ":is(#{$pagina}, #{$pagina} .elementor):not(.e-loop-item)";
 
-// Ai lati il margine del contenuto (140 a 1920) su tutte le sezioni, anche di
-// header e footer (che poi passano al margine esterno, sotto): lo sfondo
-// resta a tutta larghezza, il contenuto no.
+// Ai lati il margine del contenuto (140 a 1920): lo sfondo resta a tutta
+// larghezza, il contenuto no. Sopra e sotto --theme-section-space, uguale per
+// tutte le sezioni. Per usarli, lasciare vuoti i campi Padding della sezione
+// nell'editor; un valore scritto lì (anche 0) vince.
 :where(body.has-design-system #{$documento}) > .e-con.e-parent {
-  --padding-left: var(--theme-section-gutter);
+  --padding-top: var(--theme-section-space);
   --padding-right: var(--theme-section-gutter);
+  --padding-bottom: var(--theme-section-space);
+  --padding-left: var(--theme-section-gutter);
 }
 
-// Header e footer di Theme Builder, e i contenitori con la classe
-// "gutter-esterno" (Avanzate → Classi CSS), usano il margine esterno (72 a
-// 1920). Stessa specificità della regola sopra: vincono perché vengono dopo.
-// Con gutter-esterno il contenuto arriva al margine esterno anche se il
+// I contenitori con la classe "gutter-esterno" (Avanzate → Classi CSS) usano
+// il margine esterno (72 a 1920). Stessa specificità della regola sopra:
+// vince perché viene dopo. Il contenuto arriva al margine esterno anche se il
 // contenitore è "In box" e la finestra supera 1920.
-:where(body.has-design-system :is(.elementor-location-header, .elementor-location-footer)) > .e-con.e-parent,
-:where(body.has-design-system) .e-con.gutter-esterno {
+:where(body.has-design-system #{$pagina}) .e-con.gutter-esterno {
   --padding-left: var(--theme-gutter-outer);
   --padding-right: var(--theme-gutter-outer);
-}
-
-:where(body.has-design-system) .e-con.gutter-esterno {
   --container-max-width: 100%;
-}
-
-// Sopra e sotto --theme-section-space, uguale per tutte le sezioni della
-// pagina; header e footer hanno le loro altezze. Per usarlo, lasciare vuoti
-// i campi Padding sopra/sotto della sezione nell'editor; un valore scritto lì
-// (anche 0) vince.
-:where(body.has-design-system #{$documento-pagina}) > .e-con.e-parent {
-  --padding-top: var(--theme-section-space);
-  --padding-bottom: var(--theme-section-space);
 }
 
 // Contenitori interni: padding 0 invece dei 10px di Elementor, così il
 // contenuto sta esattamente sul margine della sezione (140) anche dentro
-// colonne annidate, e le classi bleed-* sanno di quanto uscire. Solo nella
-// pagina: header e footer restano come sono. Un padding impostato
-// nell'editor vince.
-:where(body.has-design-system #{$documento-pagina}) .e-con.e-child {
+// colonne annidate, e le classi bleed-* sanno di quanto uscire. Un padding
+// impostato nell'editor vince.
+:where(body.has-design-system #{$documento}) .e-con.e-child {
   --container-default-padding-top: 0px;
   --container-default-padding-right: 0px;
   --container-default-padding-bottom: 0px;
@@ -74,7 +65,7 @@ $documento-pagina:  ".elementor:not(.e-loop-item, .elementor-location-popup, .el
 // profile" stanno a 72 dal bordo), niente spazio sopra (lo spazio sotto
 // l'header lo dà l'Altezza minima della sezione) e 72 sotto, prima della
 // fascia foto, come nel mockup.
-:where(body.has-design-system) .e-con.sezione-hero {
+:where(body.has-design-system #{$pagina}) .e-con.sezione-hero {
   --padding-top: 0px;
   --padding-bottom: var(--theme-gutter-outer);
   --padding-left: var(--theme-gutter-outer);
@@ -86,7 +77,7 @@ $documento-pagina:  ".elementor:not(.e-loop-item, .elementor-location-popup, .el
 // sul contenitore (Avanzate → Classi CSS). Altezza minima da
 // --theme-altezza-fascia (base/_tokens.scss), niente padding sopra e sotto.
 // L'immagine resta lo Sfondo del contenitore, impostato nell'editor.
-:where(body.has-design-system) .e-con.fascia-foto {
+:where(body.has-design-system #{$pagina}) .e-con.fascia-foto {
   --min-height: var(--theme-altezza-fascia);
   --padding-top: 0px;
   --padding-bottom: 0px;
@@ -104,7 +95,7 @@ $documento-pagina:  ".elementor:not(.e-loop-item, .elementor-location-popup, .el
 // Su mobile, dove le colonne vanno una sotto l'altra, la colonna va al vivo
 // su entrambi i lati e ha un'altezza minima (una colonna con solo lo sfondo
 // altrimenti sarebbe alta 0).
-:where(body.has-design-system) .e-con:is(.bleed-right, .bleed-left) {
+:where(body.has-design-system #{$pagina}) .e-con:is(.bleed-right, .bleed-left) {
   --bleed-x: var(--theme-section-gutter);
   --bleed-y: var(--theme-section-space);
 
@@ -132,11 +123,11 @@ $documento-pagina:  ".elementor:not(.e-loop-item, .elementor-location-popup, .el
 }
 
 @media (min-width: #{$bp-mobile-max + 1px}) {
-  :where(body.has-design-system) .e-con.bleed-right {
+  :where(body.has-design-system #{$pagina}) .e-con.bleed-right {
     margin-inline-end: calc(-1 * var(--bleed-x));
   }
 
-  :where(body.has-design-system) .e-con.bleed-left {
+  :where(body.has-design-system #{$pagina}) .e-con.bleed-left {
     margin-inline-start: calc(-1 * var(--bleed-x));
   }
 }

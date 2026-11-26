@@ -1,18 +1,20 @@
 @use "../abstracts" as *;
 
 // ─── Base ─────────────────────────────────────────────────────────────────────
+// Solo il contenuto della pagina ($pagina): header e footer ereditano dal
+// body le impostazioni del Kit, come nelle altre pagine.
 // body.has-design-system (classe aggiunta da functions.php) alza la
 // specificità sopra quella del Kit (.elementor-kit-6 …), così vincono i
 // token; le impostazioni dei singoli widget nell'editor restano più forti.
 
-body.has-design-system {
-  background: var(--theme-bg-default);
+body.has-design-system :where(#{$pagina}) {
   color: var(--theme-text-default);
   @include text-style("paragrafo");
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
 
-  :is(a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible {
-    @include focus-ring;
-  }
+// summary: i titoli degli accordion.
+body.has-design-system :where(#{$pagina}) :is(a, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  @include focus-ring;
 }

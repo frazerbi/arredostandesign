@@ -18,23 +18,30 @@
   @if map.get($s, upper) { text-transform: uppercase #{$imp}; }
 }
 
-// Contorno del focus da tastiera.
+// Contorno del focus da tastiera, a due toni: anello nero e, nello spazio
+// tra l'elemento e l'anello, un filo bianco. Si vede sia sui fondi chiari
+// (nero) sia sulle sezioni scure (bianco).
 @mixin focus-ring($offset: 2px) {
   outline: 2px solid var(--theme-border-strong);
   outline-offset: $offset;
+  box-shadow: 0 0 0 $offset var(--theme-white);
 }
 
 // Colori di una variante di pulsante (vedi $button-variants), con l'hover.
+// L'hover vale solo con un puntatore vero: sul touch resterebbe acceso dopo
+// il tocco (lì il riscontro è la pressione, nel mixin pulsante).
 @mixin button-variant($variant) {
   $v: map.get($button-variants, $variant);
   background: map.get($v, bg) !important;
   border-color: map.get($v, border) !important;
   color: map.get($v, color) !important;
 
-  &:hover {
-    background: map.get($v, bg-hover) !important;
-    border-color: map.get($v, border-hover) !important;
-    color: map.get($v, color-hover) !important;
+  @media (hover: hover) {
+    &:hover {
+      background: map.get($v, bg-hover) !important;
+      border-color: map.get($v, border-hover) !important;
+      color: map.get($v, color-hover) !important;
+    }
   }
 }
 
@@ -52,7 +59,17 @@
   border-radius: var(--theme-radius-pill) !important;
   @include text-style("pulsante", true);
   @include button-variant($variant);
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, scale 0.1s ease !important;
+
+  // Premuto: la pillola si abbassa appena. scale, non transform, per non
+  // scontrarsi con le animazioni hover di Elementor (Float e simili).
+  &:active {
+    scale: 0.97;
+
+    @media (prefers-reduced-motion: reduce) {
+      scale: none;
+    }
+  }
 
   .elementor-button-text {
     font: inherit;

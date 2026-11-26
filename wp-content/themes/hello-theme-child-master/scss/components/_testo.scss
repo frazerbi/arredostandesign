@@ -7,7 +7,7 @@
 // widget (base/_typography.scss). Come per i titoli, una Tipografia impostata
 // nel widget vince su queste regole.
 
-body.has-design-system .elementor-widget-text-editor {
+body.has-design-system :where(#{$pagina}) .elementor-widget-text-editor {
   color: var(--theme-text-default);
   @include text-style("paragrafo");
 

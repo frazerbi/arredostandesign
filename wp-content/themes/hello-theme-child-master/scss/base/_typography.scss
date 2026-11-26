@@ -10,7 +10,7 @@
 //   SPAZIO", più grande, classe .ts-display-l;
 // - h3: aperture ("Trasformiamo gli eventi…");
 // - h4–h6: sottotitoli e domande FAQ.
-body.has-design-system {
+body.has-design-system :where(#{$pagina}) {
   h1, h2, h3, h4, h5, h6 {
     color: inherit;
   }

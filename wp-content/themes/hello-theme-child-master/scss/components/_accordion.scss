@@ -26,9 +26,8 @@
 // L'apertura la anima Elementor (altezza, Durata animazione nelle
 // impostazioni del widget); qui in più il testo entra in dissolvenza.
 
-// Solo gli accordion della pagina: quello del menu mobile (off-canvas
-// nell'header) resta com'è. :where() non aggiunge specificità.
-$pagina: ".elementor:not(.elementor-location-header, .elementor-location-footer, .elementor-location-popup)";
+// Solo gli accordion della pagina ($pagina): quello del menu mobile
+// (off-canvas nell'header) resta com'è. :where() non aggiunge specificità.
 $acc: "body.has-design-system :where(#{$pagina}) .elementor-widget-n-accordion";
 
 // Il contenitore della voce: :where() tiene la specificità a (0,2,0), così
@@ -84,17 +83,32 @@ $etichetta: map.get($text-styles, "etichetta");
         border-color 0.2s ease,
         color 0.2s ease,
         background-size 0.3s ease,
-        transform 0.3s ease;
+        transform 0.3s ease,
+        scale 0.1s ease;
 
       @media (prefers-reduced-motion: reduce) {
         transition: none;
       }
     }
 
-    &:hover::after {
-      border-color: var(--theme-accent);
-      background-color: var(--theme-accent);
-      color: var(--theme-text-default);
+    // Solo con un puntatore vero: sul touch l'hover resterebbe acceso dopo
+    // il tocco.
+    @media (hover: hover) {
+      &:hover::after {
+        border-color: var(--theme-accent);
+        background-color: var(--theme-accent);
+        color: var(--theme-text-default);
+      }
+    }
+
+    // Premuto: il cerchio si abbassa appena (scale, non transform, per non
+    // toccare la rotazione della voce aperta).
+    &:active::after {
+      scale: 0.9;
+
+      @media (prefers-reduced-motion: reduce) {
+        scale: none;
+      }
     }
   }
 

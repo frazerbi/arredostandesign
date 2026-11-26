@@ -7,6 +7,6 @@
 // dimensione restano nelle impostazioni del widget; il pulsante Invia è in
 // _pulsanti.scss.
 
-body.has-design-system .elementor-widget-form .elementor-field {
+body.has-design-system :where(#{$pagina}) .elementor-widget-form .elementor-field {
   line-height: map.get(map.get($text-styles, "paragrafo"), lh);
 }

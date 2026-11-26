@@ -6,19 +6,28 @@
 //   o "pulsante-contorno-chiaro" (Avanzate → Classi CSS) le varianti a bordo.
 // - Pulsante Invia del widget Form: variante contorno ("invia").
 // Il "Carica altri lavori" del Loop resta solo testo (style.css), non è qui.
+//
+// Solo nel contenuto della pagina ($pagina): i pulsanti dell'header (il
+// PORTFOLIO e quelli del mega menu) e del footer restano come nelle altre
+// pagine del sito.
+//
+// Stati: hover (solo con un puntatore vero) cambia i colori, premuto
+// abbassa appena la pillola, il focus da tastiera è l'anello di base.
 
-body.has-design-system .elementor-widget-button .elementor-button {
+$btn: "body.has-design-system :where(#{$pagina}) .elementor-widget-button";
+
+#{$btn} .elementor-button {
   @include pulsante("accento");
 }
 
-body.has-design-system .elementor-widget-button.pulsante-contorno .elementor-button {
+#{$btn}.pulsante-contorno .elementor-button {
   @include button-variant("contorno");
 }
 
-body.has-design-system .elementor-widget-button.pulsante-contorno-chiaro .elementor-button {
+#{$btn}.pulsante-contorno-chiaro .elementor-button {
   @include button-variant("contorno-chiaro");
 }
 
-body.has-design-system .elementor-widget-form .elementor-button {
+body.has-design-system :where(#{$pagina}) .elementor-widget-form .elementor-button {
   @include pulsante("contorno");
 }
