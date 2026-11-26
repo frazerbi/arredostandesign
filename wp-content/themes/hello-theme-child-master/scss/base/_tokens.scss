@@ -69,10 +69,12 @@
 
   // Altezza della fascia foto (classe fascia-foto, layout/_elementor.scss).
   // Nel mockup la foto è 1920×1279 (2:3 della larghezza, 66.6vw), più alta
-  // della finestra: qui al massimo l'altezza della finestra (100svh), così
-  // si vede intera senza scorrere, e almeno 20rem su mobile, dove 66.6vw
-  // sarebbe una striscia di 250px.
-  --theme-altezza-fascia: clamp(20rem, 66.6vw, 100svh);
+  // della finestra: giudicata troppo alta (2026-11-26), qui in proporzione
+  // 2:1 (50vw, 960 a 1920), così il taglio della foto è lo stesso a ogni
+  // larghezza. Al massimo l'altezza della finestra (100svh), così si vede
+  // intera senza scorrere, e almeno 20rem su mobile, dove 50vw sarebbe una
+  // striscia di 195px.
+  --theme-altezza-fascia: clamp(20rem, 50vw, 100svh);
 
   // Larghezza massima del contenuto (vedi layout/_elementor.scss).
   --theme-container-max: #{$container-max};
@@ -86,6 +88,11 @@
   --theme-pill-padding: #{fluid(20px, 28px)};
   --theme-touch-size:   44px;
   --theme-accordion-icon: 30px; // cerchio "+" degli accordion
+
+  // Scarto tra il centro della riga e il centro delle maiuscole di Helvetica
+  // Neue LT Std con interlinea 1: (0.72 + 0.28) / 2 − (0.72 − 0.71 / 2).
+  // Serve per centrare in verticale le etichette in maiuscolo (pillole).
+  --theme-cap-offset: 0.135em;
 
   // Font: le @font-face le carica già Elementor (Font personalizzati del
   // Kit), qui solo i nomi. meta.inspect tiene le virgolette, necessarie per i

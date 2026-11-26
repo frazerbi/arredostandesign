@@ -71,10 +71,16 @@
     }
   }
 
+  // Centratura ottica: con interlinea 1 il browser centra la riga
+  // (ascendente 0.72em + discendente 0.28em di Helvetica Neue LT Std), ma
+  // le etichette sono in maiuscolo e le maiuscole (0.71em) stanno tutte
+  // sopra la linea di base: il loro centro cade 0.135em sopra il centro
+  // della pillola. translate le riporta giù senza cambiare l'altezza.
   .elementor-button-text {
     font: inherit;
     letter-spacing: inherit;
     text-transform: inherit;
+    translate: 0 var(--theme-cap-offset);
   }
 }
 
