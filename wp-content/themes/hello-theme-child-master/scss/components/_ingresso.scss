@@ -1,0 +1,67 @@
+@use "../abstracts" as *;
+
+// ─── Animazioni d'ingresso ────────────────────────────────────────────────────
+// Classi sui widget (Avanzate → Classi CSS), pensate per la hero: partono una
+// volta sola al caricamento della pagina, senza JS né attivazione allo scroll
+// (la hero è già visibile all'apertura).
+//
+// - ingresso-maschera: il widget sale da dietro una linea fissa, il bordo
+//   inferiore del suo box (per il titolo della hero).
+// - ingresso: il widget sale di poco con una dissolvenza (testo, pulsante).
+// - ingresso-ritardo-1…4: ritardo di 1–4 passi (--ingresso-passo, 150 ms).
+//
+// Hero di event-design: titolo "ingresso-maschera", testo "ingresso
+// ingresso-ritardo-2", pulsante "ingresso ingresso-ritardo-3".
+//
+// Si animano le proprietà singole translate e clip-path, non transform, così
+// non si scontrano con le trasformazioni e gli effetti di movimento di
+// Elementor. fill-mode backwards: durante il ritardo vale il primo fotogramma,
+// a fine animazione il widget torna allo stile normale (nessun clip-path
+// resta applicato, quindi niente glifi tagliati). Chi ha attivato "riduci
+// movimento" nel sistema vede la pagina subito, ferma.
+
+body.has-design-system :where(#{$pagina}) :is(.ingresso, .ingresso-maschera) {
+  --ingresso-durata: 1s;
+  --ingresso-passo: 150ms;
+  --ingresso-ritardo: 0ms;
+  // Uscita esponenziale: veloce all'inizio, si posa piano.
+  --ingresso-curva: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@for $i from 1 through 4 {
+  body.has-design-system :where(#{$pagina}) .ingresso-ritardo-#{$i} {
+    --ingresso-ritardo: calc(var(--ingresso-passo) * #{$i});
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body.has-design-system :where(#{$pagina}) .ingresso-maschera {
+    animation: ingresso-maschera var(--ingresso-durata) var(--ingresso-curva) var(--ingresso-ritardo) backwards;
+  }
+
+  body.has-design-system :where(#{$pagina}) .ingresso {
+    animation: ingresso var(--ingresso-durata) var(--ingresso-curva) var(--ingresso-ritardo) backwards;
+  }
+}
+
+// Il ritaglio in basso è uguale allo spostamento: clip-path segue il widget
+// mentre sale, quindi la parte visibile è sempre quella sopra il bordo finale
+// del box, e il testo sembra uscire da dietro una linea ferma. Ai lati e in
+// alto il ritaglio è largo (-1em) per non tagliare apostrofi e accenti.
+@keyframes ingresso-maschera {
+  from {
+    translate: 0 100%;
+    clip-path: inset(-1em -1em 100% -1em);
+  }
+  to {
+    translate: 0 0;
+    clip-path: inset(-1em -1em 0 -1em);
+  }
+}
+
+@keyframes ingresso {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
