@@ -8,6 +8,7 @@
 :root {
   // Primitivi
   --theme-black:     #{$black};
+  --theme-ink:       #{$ink};
   --theme-white:     #{$white};
   --theme-cream-100: #{$cream-100};
   --theme-cream-200: #{$cream-200};
@@ -18,17 +19,18 @@
 
   // Colore (semantici)
   --theme-bg-default:     var(--theme-cream-100);
-  --theme-bg-surface:     var(--theme-white);
   --theme-bg-subtle:      var(--theme-cream-200);
-  --theme-bg-inverse:     var(--theme-black);
+  --theme-bg-surface:     var(--theme-white);
+  --theme-bg-inverse:     var(--theme-ink);
   --theme-text-default:   var(--theme-black);
   --theme-text-inverse:   var(--theme-white);
   --theme-text-hover:     var(--theme-olive-500);
   --theme-accent:         var(--theme-lime-400);
-  --theme-border-default: var(--theme-cream-200);
+  --theme-border-default: var(--theme-black);   // divisori degli accordion e dei campi
+  --theme-border-inverse: var(--theme-white);   // divisori sulle sezioni scure
   --theme-border-strong:  var(--theme-black);
 
-  // Spazi
+  // Spazi: scala fissa, da usare dove serve un valore puntuale.
   --theme-space-4:   4px;
   --theme-space-8:   8px;
   --theme-space-12:  12px;
@@ -40,27 +42,41 @@
   --theme-space-96:  96px;
   --theme-space-120: 120px;
 
-  // Spazi delle sezioni, fluidi da mobile a desktop (li usa layout/_elementor.scss):
-  // - gutter laterale da space-16 (mobile) a space-32 (tablet) a space-64 (desktop);
-  // - spazio verticale delle sezioni da space-48 a space-96;
-  // - spazio tra i blocchi di una sezione, da usare nel Gap dei contenitori.
-  --theme-section-gutter: #{fluid(16px, 32px, $vw-mobile, $vw-tablet)};
-  --theme-section-space:  #{fluid(48px, 96px)};
-  --theme-content-gap:    #{fluid(24px, 48px)};
+  // Spazi del layout, fluidi da 375 a 1920 (misure a 1920 dal mockup):
+  // - section-gutter: margine laterale del contenuto, 140 (20 su mobile).
+  // - gutter-outer:   margine "esterno" di header, footer e colonna laterale
+  //                   della hero, 72 (20 su mobile): metà del precedente.
+  // - section-space:  spazio sopra e sotto le sezioni, 120 (64 su mobile).
+  // - content-gap:    spazio tra i blocchi di una sezione (es. paragrafo
+  //                   grande → accordion), 96 (40 su mobile).
+  // - text-gap:       spazio tra un titolo e il suo testo ("Trasformiamo…" →
+  //                   paragrafo), 32 (20 su mobile).
+  // I due gap non sono applicati in automatico: si usano nel campo Gap dei
+  // contenitori, es. var(--theme-content-gap).
+  // - accordion-row:  padding verticale di una riga di accordion chiusa:
+  //                   righe da 110 con il titolo a 22 → 44 sopra e sotto.
+  // - accordion-index: colonna del numero "01." prima del titolo, 90.
+  --theme-section-gutter:  #{fluid(20px, 140px)};
+  --theme-gutter-outer:    #{fluid(20px, 72px)};
+  --theme-section-space:   #{fluid(64px, 120px)};
+  --theme-content-gap:     #{fluid(40px, 96px)};
+  --theme-text-gap:        #{fluid(20px, 32px)};
+  --theme-accordion-row:   #{fluid(20px, 44px)};
+  --theme-accordion-index: #{fluid(48px, 90px)};
 
-  @media (min-width: #{$vw-tablet + 1px}) {
-    --theme-section-gutter: #{fluid(32px, 64px, $vw-tablet, $vw-desktop)};
-  }
+  // Larghezza massima del contenuto (vedi layout/_elementor.scss).
+  --theme-container-max: #{$container-max};
 
   // Forme
   --theme-radius-pill:  999px;
-  --theme-border-width: 1px;
+  --theme-border-width: 1px;   // nel PDF 0.75: sotto il pixel, qui 1
+  --theme-pill-height:  30px;  // pillole del mockup
+  --theme-pill-padding: 20px;
   --theme-touch-size:   44px;
 
-  // Font: le @font-face le carica già Elementor (Font personalizzati del Kit
-  // per Helvetica, Adobe Fonts per futura-pt), qui solo i nomi. meta.inspect
-  // tiene le virgolette, necessarie per i nomi con numeri ("… 55 Roman").
+  // Font: le @font-face le carica già Elementor (Font personalizzati del
+  // Kit), qui solo i nomi. meta.inspect tiene le virgolette, necessarie per i
+  // nomi con numeri ("… 55 Roman").
   --theme-font-sans:        #{meta.inspect($font-sans)};
   --theme-font-sans-medium: #{meta.inspect($font-sans-medium)};
-  --theme-font-display:     #{meta.inspect($font-display)};
 }

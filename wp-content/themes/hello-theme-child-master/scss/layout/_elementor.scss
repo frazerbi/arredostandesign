@@ -6,17 +6,46 @@
 // padding impostato su un contenitore nell'editor (anche 0, e per breakpoint)
 // vince sempre, perché ha un selettore più specifico.
 
-// Ai lati il gutter, su tutti i contenitori radice (pagina, header, footer):
-// lo sfondo resta a tutta larghezza, il contenuto no.
+// Larghezza massima dei contenitori "In box": 1640 come nel mockup, al posto
+// dei 1140 del Kit (impostato sul body da .elementor-kit-6, che qui perde).
+// Fino a 1920 comanda il margine laterale; la Larghezza contenuto impostata
+// su un contenitore nell'editor vince ancora.
+body.has-design-system {
+  --container-max-width: var(--theme-container-max);
+}
+
+// Ai lati il margine del contenuto (140 a 1920) su tutti i contenitori radice
+// della pagina: lo sfondo resta a tutta larghezza, il contenuto no.
 body.has-design-system .e-con.e-parent {
   --padding-left: var(--theme-section-gutter);
   --padding-right: var(--theme-section-gutter);
 }
 
+// Header e footer di Theme Builder, e le sezioni con la classe
+// "gutter-esterno" (Avanzate → Classi CSS: la hero, il cui testo laterale e
+// "Company profile" stanno a 72 dal bordo), usano il margine esterno.
+body.has-design-system :is(.elementor-location-header, .elementor-location-footer) > .e-con.e-parent,
+body.has-design-system .e-con.gutter-esterno {
+  --padding-left: var(--theme-gutter-outer);
+  --padding-right: var(--theme-gutter-outer);
+}
+
 // Sopra e sotto lo spazio tra le sezioni, solo nel contenuto della pagina:
-// header e footer di Theme Builder hanno le loro altezze. :where() tiene la
-// specificità a quella di .e-con.e-parent.
+// header e footer hanno le loro altezze. :where() tiene la specificità a
+// quella di .e-con.e-parent.
 :where(body.has-design-system .elementor:not(.elementor-location-header, .elementor-location-footer)) > .e-con.e-parent {
   --padding-top: var(--theme-section-space);
   --padding-bottom: var(--theme-section-space);
+}
+
+// Sezioni scure: classe "sezione-scura" sul contenitore (Avanzate → Classi
+// CSS). Sfondo ink e testi bianchi, così non va impostato il colore su ogni
+// widget; lo sfondo impostato nell'editor vince.
+body.has-design-system .e-con.sezione-scura {
+  background-color: var(--theme-bg-inverse);
+  color: var(--theme-text-inverse);
+
+  :is(.elementor-heading-title, .elementor-widget-text-editor) {
+    color: inherit;
+  }
 }
