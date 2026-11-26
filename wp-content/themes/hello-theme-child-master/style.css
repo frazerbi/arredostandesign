@@ -5,7 +5,7 @@ Description: Hello Elementor Child is a child theme of Hello Elementor, created 
 Author: Elementor Team
 Author URI: https://elementor.com/
 Template: hello-elementor
-Version: 1.0.1
+Version: 1.0.1572
 Text Domain: hello-elementor-child
 License: GNU General Public License v3 or later.
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -13,5 +13,119 @@ Tags: flexible-header, custom-colors, custom-menu, custom-logo, editor-style, fe
 */
 
 /*
-    Add your custom styles here
+	WPML language switcher: labels are shortened to IT / EN server-side
+	(see hello_elementor_child_wpml_short_language_names in functions.php).
+	This just matches the switcher's typography to the theme's nav links
+	and hides the "(translated)" bracket span, which would otherwise
+	duplicate the short code, e.g. "EN (EN)".
 */
+.wpml-ls-legacy-dropdown-click {
+	font-family: "Helvetica Neue LT Std 55 Roman", sans-serif;
+}
+
+.wpml-ls-legacy-dropdown-click .wpml-ls-display {
+	display: none;
+}
+
+.wpml-ls-legacy-dropdown-click .wpml-ls-item-toggle,
+.wpml-ls-legacy-dropdown-click .wpml-ls-link {
+	font-size: var(--n-menu-title-font-size);
+    line-height: var(--n-menu-title-line-height);
+    transition: all var(--n-menu-title-transition);
+	font-weight: 500;
+	color: var(--n-menu-title-color-normal);
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+	padding-bottom: .7rem;
+    width: auto !important;
+    padding-top: 1rem;
+    background: transparent;
+	min-width: 4.2rem;
+	border: none;
+}
+
+.wpml-ls-legacy-dropdown-click .wpml-ls-item-toggle:hover,
+.wpml-ls-legacy-dropdown-click .wpml-ls-link:hover,
+.wpml-ls-legacy-dropdown-click .wpml-ls-item-toggle:focus{
+	color: var(--e-global-color-04cf3b7) !important;
+	background: transparent !important;
+}
+
+.wpml-ls-legacy-dropdown-click .wpml-ls-sub-menu {
+	background-color: var(--e-global-color-efde678);
+	border: 1px solid var(--e-global-color-f9b9506);
+	width: fit-content;
+}
+
+.wpml-ls-legacy-dropdown-click a.wpml-ls-item-toggle:after {
+	right: 12px;
+    top: calc(50% - 4px);
+}
+
+/*
+	"Carica altri lavori" load more button (Elementor Loop widget):
+	text-only style matching the site's button typography token
+	(Helvetica Neue LT Std 65 Medium, uppercase, 1.1em), with a
+	light-grey hover since the kit has no dedicated grey color token.
+*/
+.e-loop__load-more.elementor-button-wrapper .elementor-button {
+	background-color: transparent;
+	border: none;
+	color: var(--e-global-color-text);
+	font-family: "Helvetica Neue LT Std 65 Medium", sans-serif;
+	font-size: 1.1em;
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+}
+
+.e-loop__load-more.elementor-button-wrapper .elementor-button:hover,
+.e-loop__load-more.elementor-button-wrapper .elementor-button:focus {
+	background-color: transparent;
+	color: var(--e-global-color-04cf3b7);
+}
+
+/*
+	Mobile menu toggle (header off-canvas widget): Elementor already flips
+	aria-expanded on the trigger link when the panel opens/closes, so this
+	morphs the icon purely off that state, no extra JS. The icon's three
+	bars are uneven lengths (a decorative glyph, not an equal-bar hamburger),
+	so rotating them as-is would draw a lopsided X. Instead the original
+	bars fade out and a symmetric X, drawn with ::before/::after, fades and
+	rotates in over them.
+*/
+.icon-menu-mobile .elementor-icon:hover,
+.icon-menu-mobile .elementor-icon:focus {
+	border-color: var(--e-global-color-text) !important;
+}
+a.elementor-icon[aria-controls^="off-canvas-"] svg {
+	transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+a.elementor-icon[aria-controls^="off-canvas-"]::before,
+a.elementor-icon[aria-controls^="off-canvas-"]::after {
+	content: "";
+	position: absolute;
+	top: 45%;
+	left: 50%;
+	width: 55%;
+	height: 1.5px;
+	background-color: var(--e-global-color-text);
+	opacity: 0;
+	transform: translate(-50%, -50%) rotate(0deg);
+	transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+a.elementor-icon[aria-controls^="off-canvas-"][aria-expanded="true"] svg {
+	opacity: 0;
+	transform: rotate(45deg);
+}
+
+a.elementor-icon[aria-controls^="off-canvas-"][aria-expanded="true"]::before {
+	opacity: 1;
+	transform: translate(-50%, -50%) rotate(45deg);
+}
+
+a.elementor-icon[aria-controls^="off-canvas-"][aria-expanded="true"]::after {
+	opacity: 1;
+	transform: translate(-50%, -50%) rotate(-45deg);
+}
