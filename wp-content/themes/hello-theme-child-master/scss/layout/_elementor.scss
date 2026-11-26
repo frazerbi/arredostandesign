@@ -1,10 +1,12 @@
 @use "../abstracts" as *;
 
 // ─── Elementor ────────────────────────────────────────────────────────────────
-// Spazi di default delle sezioni. Elementor applica il padding di .e-con dalle
-// variabili --padding-*: qui cambia solo il valore di default, quindi il
-// padding impostato su un contenitore nell'editor (anche 0, e per breakpoint)
-// vince sempre, perché ha un selettore più specifico.
+// Valori di default dei contenitori. Elementor applica padding e altezza di
+// .e-con dalle variabili --padding-* e --min-height: qui cambia solo il valore
+// di default. :where() porta la specificità a (0,2,0), sotto quella delle
+// impostazioni dell'editor (.elementor-4764 .elementor-element.elementor-element-xxx,
+// 0,3,0): un valore impostato nell'editor (anche 0, e per breakpoint) vince
+// sempre. Lo sfondo delle sezioni si imposta nell'editor, non qui.
 
 // Larghezza massima dei contenitori "In box": 1640 come nel mockup, al posto
 // dei 1140 del Kit (impostato sul body da .elementor-kit-6, che qui perde).
@@ -14,38 +16,46 @@ body.has-design-system {
   --container-max-width: var(--theme-container-max);
 }
 
-// Ai lati il margine del contenuto (140 a 1920) su tutti i contenitori radice
-// della pagina: lo sfondo resta a tutta larghezza, il contenuto no.
-body.has-design-system .e-con.e-parent {
+// Sezioni: i contenitori radice (.e-con.e-parent, quelli al primo livello di
+// un documento Elementor); i contenitori interni sono .e-child e non
+// c'entrano. Esclusi i documenti che non sono sezioni: le card dei Loop Grid
+// (.e-loop-item) e i popup.
+$documento:         ".elementor:not(.e-loop-item, .elementor-location-popup)";
+$documento-pagina:  ".elementor:not(.e-loop-item, .elementor-location-popup, .elementor-location-header, .elementor-location-footer)";
+
+// Ai lati il margine del contenuto (140 a 1920) su tutte le sezioni, anche di
+// header e footer (che poi passano al margine esterno, sotto): lo sfondo
+// resta a tutta larghezza, il contenuto no.
+:where(body.has-design-system #{$documento}) > .e-con.e-parent {
   --padding-left: var(--theme-section-gutter);
   --padding-right: var(--theme-section-gutter);
 }
 
-// Header e footer di Theme Builder, e le sezioni con la classe
+// Header e footer di Theme Builder, e i contenitori con la classe
 // "gutter-esterno" (Avanzate → Classi CSS: la hero, il cui testo laterale e
-// "Company profile" stanno a 72 dal bordo), usano il margine esterno.
-body.has-design-system :is(.elementor-location-header, .elementor-location-footer) > .e-con.e-parent,
-body.has-design-system .e-con.gutter-esterno {
+// "Company profile" stanno a 72 dal bordo), usano il margine esterno. Stessa
+// specificità della regola sopra: vincono perché vengono dopo.
+:where(body.has-design-system :is(.elementor-location-header, .elementor-location-footer)) > .e-con.e-parent,
+:where(body.has-design-system) .e-con.gutter-esterno {
   --padding-left: var(--theme-gutter-outer);
   --padding-right: var(--theme-gutter-outer);
 }
 
-// Sopra e sotto lo spazio tra le sezioni, solo nel contenuto della pagina:
-// header e footer hanno le loro altezze. :where() tiene la specificità a
-// quella di .e-con.e-parent.
-:where(body.has-design-system .elementor:not(.elementor-location-header, .elementor-location-footer)) > .e-con.e-parent {
+// Sopra e sotto --theme-section-space, uguale per tutte le sezioni della
+// pagina; header e footer hanno le loro altezze. Per usarlo, lasciare vuoti
+// i campi Padding sopra/sotto della sezione nell'editor; un valore scritto lì
+// (anche 0) vince.
+:where(body.has-design-system #{$documento-pagina}) > .e-con.e-parent {
   --padding-top: var(--theme-section-space);
   --padding-bottom: var(--theme-section-space);
 }
 
-// Sezioni scure: classe "sezione-scura" sul contenitore (Avanzate → Classi
-// CSS). Sfondo ink e testi bianchi, così non va impostato il colore su ogni
-// widget; lo sfondo impostato nell'editor vince.
-body.has-design-system .e-con.sezione-scura {
-  background-color: var(--theme-bg-inverse);
-  color: var(--theme-text-inverse);
-
-  :is(.elementor-heading-title, .elementor-widget-text-editor) {
-    color: inherit;
-  }
+// Fascia foto a tutta larghezza (la foto sotto la hero): classe "fascia-foto"
+// sul contenitore (Avanzate → Classi CSS). Altezza minima da
+// --theme-altezza-fascia (base/_tokens.scss), niente padding sopra e sotto.
+// L'immagine resta lo Sfondo del contenitore, impostato nell'editor.
+:where(body.has-design-system) .e-con.fascia-foto {
+  --min-height: var(--theme-altezza-fascia);
+  --padding-top: 0px;
+  --padding-bottom: 0px;
 }

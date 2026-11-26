@@ -64,6 +64,13 @@
   --theme-accordion-row:   #{fluid(20px, 44px)};
   --theme-accordion-index: #{fluid(48px, 90px)};
 
+  // Altezza della fascia foto (classe fascia-foto, layout/_elementor.scss).
+  // Nel mockup la foto è 1920×1279 (2:3 della larghezza, 66.6vw), più alta
+  // della finestra: qui al massimo l'altezza della finestra (100svh), così
+  // si vede intera senza scorrere, e almeno 20rem su mobile, dove 66.6vw
+  // sarebbe una striscia di 250px.
+  --theme-altezza-fascia: clamp(20rem, 66.6vw, 100svh);
+
   // Larghezza massima del contenuto (vedi layout/_elementor.scss).
   --theme-container-max: #{$container-max};
 
