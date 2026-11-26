@@ -1,0 +1,11 @@
+{
+  "name": "hello-theme-child-arredostandesign",
+  "private": true,
+  "scripts": {
+    "watch": "sass scss/design-system.scss:assets/css/design-system.css --watch --no-source-map",
+    "build": "sass scss/design-system.scss:assets/css/design-system.css --style=compressed --no-source-map"
+  },
+  "devDependencies": {
+    "sass": "^1.87.0"
+  }
+}

@@ -1,0 +1,25 @@
+@use "sass:map";
+@use "variables" as *;
+@use "functions" as *;
+
+// ─── Mixin ────────────────────────────────────────────────────────────────────
+
+// Applica uno stile di testo (vedi $text-styles). Con $important vince sulle
+// impostazioni dei widget Elementor: usarlo solo nelle classi opzionali .ts-*.
+@mixin text-style($name, $important: false) {
+  $s:   map.get($text-styles, $name);
+  $imp: null;
+  @if $important { $imp: !important; }
+  font-family: map.get($s, family) #{$imp};
+  font-weight: map.get($s, weight) #{$imp};
+  font-size: fluid(map.get($s, mobile), map.get($s, size)) #{$imp};
+  line-height: map.get($s, lh) #{$imp};
+  letter-spacing: (map.get($s, tracking) or 0) #{$imp};
+  @if map.get($s, upper) { text-transform: uppercase #{$imp}; }
+}
+
+// Contorno del focus da tastiera.
+@mixin focus-ring($offset: 2px) {
+  outline: 2px solid var(--theme-border-strong);
+  outline-offset: $offset;
+}

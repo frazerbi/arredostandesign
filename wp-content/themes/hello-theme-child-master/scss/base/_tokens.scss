@@ -1,0 +1,65 @@
+@use "sass:meta";
+@use "../abstracts" as *;
+
+// ─── Design token ─────────────────────────────────────────────────────────────
+// Custom property da usare nelle partial e nell'editor di Elementor come unità
+// personalizzata (es. padding `var(--theme-space-48)`).
+
+:root {
+  // Primitivi
+  --theme-black:     #{$black};
+  --theme-white:     #{$white};
+  --theme-cream-100: #{$cream-100};
+  --theme-cream-200: #{$cream-200};
+  --theme-sand-400:  #{$sand-400};
+  --theme-olive-500: #{$olive-500};
+  --theme-lime-400:  #{$lime-400};
+  --theme-green-300: #{$green-300};
+
+  // Colore (semantici)
+  --theme-bg-default:     var(--theme-cream-100);
+  --theme-bg-surface:     var(--theme-white);
+  --theme-bg-subtle:      var(--theme-cream-200);
+  --theme-bg-inverse:     var(--theme-black);
+  --theme-text-default:   var(--theme-black);
+  --theme-text-inverse:   var(--theme-white);
+  --theme-text-hover:     var(--theme-olive-500);
+  --theme-accent:         var(--theme-lime-400);
+  --theme-border-default: var(--theme-cream-200);
+  --theme-border-strong:  var(--theme-black);
+
+  // Spazi
+  --theme-space-4:   4px;
+  --theme-space-8:   8px;
+  --theme-space-12:  12px;
+  --theme-space-16:  16px;
+  --theme-space-24:  24px;
+  --theme-space-32:  32px;
+  --theme-space-48:  48px;
+  --theme-space-64:  64px;
+  --theme-space-96:  96px;
+  --theme-space-120: 120px;
+
+  // Spazi delle sezioni, fluidi da mobile a desktop (li usa layout/_elementor.scss):
+  // - gutter laterale da space-16 (mobile) a space-32 (tablet) a space-64 (desktop);
+  // - spazio verticale delle sezioni da space-48 a space-96;
+  // - spazio tra i blocchi di una sezione, da usare nel Gap dei contenitori.
+  --theme-section-gutter: #{fluid(16px, 32px, $vw-mobile, $vw-tablet)};
+  --theme-section-space:  #{fluid(48px, 96px)};
+  --theme-content-gap:    #{fluid(24px, 48px)};
+
+  @media (min-width: #{$vw-tablet + 1px}) {
+    --theme-section-gutter: #{fluid(32px, 64px, $vw-tablet, $vw-desktop)};
+  }
+
+  // Forme
+  --theme-border-width: 1px;
+  --theme-touch-size:   44px;
+
+  // Font: le @font-face le carica già Elementor (Font personalizzati del Kit
+  // per Helvetica, Adobe Fonts per futura-pt), qui solo i nomi. meta.inspect
+  // tiene le virgolette, necessarie per i nomi con numeri ("… 55 Roman").
+  --theme-font-sans:        #{meta.inspect($font-sans)};
+  --theme-font-sans-medium: #{meta.inspect($font-sans-medium)};
+  --theme-font-display:     #{meta.inspect($font-display)};
+}

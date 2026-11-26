@@ -1,0 +1,19 @@
+// Punto d'ingresso del design system: compila i partial in
+// assets/css/design-system.css (npm run build). Non modificare il CSS
+// compilato a mano.
+//
+// Per ora è caricato solo sulle pagine elencate in
+// hello_elementor_child_design_system_pages() (functions.php). Lo style.css
+// del tema resta globale e scritto a mano.
+//
+// L'ordine conta: i componenti vengono dopo base e layout.
+//
+//   abstracts/   variabili, funzioni, mixin (nessun CSS in output)
+//   base/        token :root, stili globali, tipografia
+//   layout/      spazi delle sezioni Elementor
+//   components/  un file per componente (pulsanti, card, …)
+
+@use "base/tokens";
+@use "base/base";
+@use "base/typography";
+@use "layout/elementor";

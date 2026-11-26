@@ -1,0 +1,29 @@
+@use "../abstracts" as *;
+
+// ─── Tipografia ───────────────────────────────────────────────────────────────
+
+// Scala dei titoli h1–h6 sugli stili di testo. Batte il Kit, ma un widget con
+// la tipografia impostata nell'editor vince ancora: per usare la scala,
+// lasciare vuota la Tipografia del widget (o mettere "Predefinito").
+body.has-design-system {
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--theme-text-default);
+  }
+
+  h1 { @include text-style("display-xl"); }
+  h2 { @include text-style("display-l"); }
+  h3 { @include text-style("titolo"); }
+  h4, h5, h6 { @include text-style("titolo-s"); }
+}
+
+// Classi opzionali da aggiungere in Elementor (Avanzate → Classi CSS):
+// .ts-display-xl, .ts-titolo, .ts-paragrafo, .ts-etichetta, …
+// Applicate al widget valgono anche per il titolo/testo al suo interno e
+// vincono sulle impostazioni del widget (!important).
+@each $name, $style in $text-styles {
+  .ts-#{$name},
+  .ts-#{$name} .elementor-heading-title,
+  .ts-#{$name} p {
+    @include text-style($name, true);
+  }
+}

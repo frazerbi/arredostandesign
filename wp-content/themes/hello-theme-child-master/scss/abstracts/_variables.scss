@@ -1,0 +1,49 @@
+// ─── Variabili SCSS ───────────────────────────────────────────────────────────
+// Valori presi dal Kit globale di Elementor (elementor-kit-6). Qui sono la
+// fonte unica per il design system: se cambiano nel Kit, aggiornarli anche qui.
+
+// Primitivi: non usarli direttamente nei componenti, usare i token semantici
+// (base/_tokens.scss).
+$black:      #000000;
+$white:      #ffffff;
+$cream-100:  #f5f3f0; // sfondo del body
+$cream-200:  #edebe6;
+$sand-400:   #b9aa95;
+$olive-500:  #899369; // hover di link e pulsanti
+$lime-400:   #b6ed0a;
+$green-300:  #aece61;
+
+$font-sans:        "Helvetica Neue LT Std 55 Roman", sans-serif;
+$font-sans-medium: "Helvetica Neue LT Std 65 Medium", sans-serif;
+$font-display:     "futura-pt", sans-serif;
+
+// Larghezze della finestra tra cui scalano le misure fluide.
+$vw-mobile:  375px;
+$vw-tablet:  1024px;
+$vw-desktop: 1440px;
+
+// Ultimo pixel dei breakpoint mobile e tablet di Elementor.
+$bp-mobile-max: 767px;
+$bp-tablet-max: 1024px;
+
+// Larghezza massima del contenuto (Kit: Layout → Larghezza contenuto).
+$container-max: 1140px;
+
+// Stili di testo: dimensione desktop / mobile, interlinea, peso.
+// Ricavati dal Kit (corpo 18px, titoli in em convertiti in px su 18px):
+// - display-xl: titolo h2 del Kit (futura-pt 300, 5.6em → 2.2em);
+// - display-l:  titoli grandi da 5.3em → 2.6em;
+// - titolo:     titoli medi in Helvetica 65 (3.8em → 2em);
+// - etichetta:  pulsanti (Helvetica 65, 1.1em, maiuscolo);
+// - menu:       voci del menu (14.4px, maiuscolo).
+// Interlinee e tracking dei titoli non sono nel Kit: da rivedere a occhio.
+$text-styles: (
+  "display-xl": (family: $font-display,     weight: 300, size: 100px, mobile: 40px, lh: 1),
+  "display-l":  (family: $font-display,     weight: 300, size: 96px,  mobile: 47px, lh: 1.05),
+  "titolo":     (family: $font-sans-medium, weight: 400, size: 68px,  mobile: 36px, lh: 1.1),
+  "titolo-s":   (family: $font-sans-medium, weight: 400, size: 32px,  mobile: 24px, lh: 1.2),
+  "paragrafo":  (family: $font-sans,        weight: 400, size: 18px,  mobile: 17px, lh: 1.5),
+  "nota":       (family: $font-sans,        weight: 400, size: 14px,  mobile: 14px, lh: 1.4),
+  "etichetta":  (family: $font-sans-medium, weight: 400, size: 20px,  mobile: 18px, lh: 1.2, upper: true, tracking: 0.02em),
+  "menu":       (family: $font-sans,        weight: 500, size: 14px,  mobile: 14px, lh: 1.5, upper: true, tracking: 0.02em),
+);

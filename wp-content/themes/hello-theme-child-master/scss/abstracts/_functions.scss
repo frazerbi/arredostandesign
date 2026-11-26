@@ -1,0 +1,18 @@
+@use "sass:math";
+@use "variables" as *;
+
+// ─── Funzioni ─────────────────────────────────────────────────────────────────
+
+// Valore che cresce linearmente da $min (finestra $vw-mobile) a $max
+// (finestra $vw-desktop), bloccato agli estremi. $from e $to cambiano le
+// larghezze della finestra tra cui avviene la crescita.
+@function fluid($min, $max, $from: $vw-mobile, $to: $vw-desktop) {
+  @if $min == $max {
+    @return $max;
+  }
+  $slope:     math.div($max - $min, $to - $from);
+  $intercept: $min - $slope * $from;
+  $vw:        math.div(math.round($slope * 100000), 1000);
+  $px:        math.div(math.round(math.div($intercept, 1px) * 100), 100) * 1px;
+  @return clamp(#{$min}, #{$px} + #{$vw}vw, #{$max});
+}

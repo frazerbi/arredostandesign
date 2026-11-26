@@ -1,0 +1,6 @@
+// Strumenti condivisi: variabili, funzioni e mixin. Non producono CSS.
+// Ogni partial li importa con `@use "../abstracts" as *;`.
+
+@forward "variables";
+@forward "functions";
+@forward "mixins";

@@ -1,0 +1,22 @@
+@use "../abstracts" as *;
+
+// ─── Elementor ────────────────────────────────────────────────────────────────
+// Spazi di default delle sezioni. Elementor applica il padding di .e-con dalle
+// variabili --padding-*: qui cambia solo il valore di default, quindi il
+// padding impostato su un contenitore nell'editor (anche 0, e per breakpoint)
+// vince sempre, perché ha un selettore più specifico.
+
+// Ai lati il gutter, su tutti i contenitori radice (pagina, header, footer):
+// lo sfondo resta a tutta larghezza, il contenuto no.
+body.has-design-system .e-con.e-parent {
+  --padding-left: var(--theme-section-gutter);
+  --padding-right: var(--theme-section-gutter);
+}
+
+// Sopra e sotto lo spazio tra le sezioni, solo nel contenuto della pagina:
+// header e footer di Theme Builder hanno le loro altezze. :where() tiene la
+// specificità a quella di .e-con.e-parent.
+:where(body.has-design-system .elementor:not(.elementor-location-header, .elementor-location-footer)) > .e-con.e-parent {
+  --padding-top: var(--theme-section-space);
+  --padding-bottom: var(--theme-section-space);
+}
