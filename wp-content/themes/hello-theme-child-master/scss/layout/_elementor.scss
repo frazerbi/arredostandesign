@@ -148,3 +148,25 @@ $documento: ":is(#{$pagina}, #{$pagina} .elementor):not(.e-loop-item)";
 :where(body.has-design-system #{$documento}) > .e-con.e-parent:has(.bleed-right, .bleed-left) {
   overflow-x: clip;
 }
+
+// Colonna sticky: classe "colonna-sticky" (Avanzate → Classi CSS) su una
+// colonna di una riga (contenitore in Direzione riga), es. la colonna del
+// titolo nell'elenco "Quali eventi aziendali allestiamo". Resta ferma in
+// alto mentre scorre la colonna accanto, finché la riga non finisce.
+// - Dalla cima della finestra 44 a 1920 (--theme-accordion-row, fluido),
+//   più la barra di WordPress quando si è collegati. Per uno stacco diverso
+//   basta ridefinire --sticky-top (es. nel CSS personalizzato della pagina).
+// - align-self: senza, la colonna si allungherebbe quanto la riga e non
+//   avrebbe dove scorrere.
+// - Solo da tablet in su (oltre 767): su mobile le colonne vanno una sotto
+//   l'altra e il titolo coprirebbe il testo.
+// Non funziona se un contenitore attorno ha Overflow "nascosto"; non
+// attivare anche lo Sticky degli Effetti di movimento di Elementor.
+@media (min-width: #{$bp-mobile-max + 1px}) {
+  :where(body.has-design-system #{$pagina}) .e-con.colonna-sticky,
+  :where(body.has-design-system #{$pagina}) .elementor-widget.colonna-sticky {
+    position: sticky;
+    top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--sticky-top, var(--theme-accordion-row)));
+    align-self: flex-start;
+  }
+}
