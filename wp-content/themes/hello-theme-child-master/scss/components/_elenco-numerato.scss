@@ -1,0 +1,116 @@
+@use "sass:map";
+@use "../abstracts" as *;
+
+// ─── Elenco numerato ─────────────────────────────────────────────────────────
+// Le voci dell'accordion numerato, tutte aperte, fatte con contenitori
+// (sezione "Quali eventi aziendali allestiamo", al posto del widget
+// accordion 838dce1). Stile fisso, come gli accordion: come le righe
+// dell'accordion-numerato (numero "01." in una colonna da 90, titolo in
+// etichetta, divisore sopra ogni voce), ma senza apertura e chiusura.
+//
+// Struttura nell'editor:
+//   contenitore con classe "elenco-numerato" (Avanzate → Classi CSS)
+//   └─ una riga per voce: contenitore, Larghezza piena, senza classi
+//      ├─ widget Titolo (il titolo della voce, senza numero: lo conta il CSS)
+//      └─ widget Editor di testo, o un contenitore se a destra servono più
+//         elementi (testo + pulsante, …)
+// Ogni riga ha esattamente due elementi: a sinistra il titolo, a destra il
+// resto.
+//
+// Da desktop (oltre 1024) il testo sta accanto al titolo, dal 56.75% della
+// riga come nell'accordion, e il titolo resta fermo in alto (sticky) mentre
+// il testo scorre, finché la riga non finisce. Su tablet e mobile il testo
+// va sotto il titolo, allineato al testo del titolo dopo il numero, e
+// niente sticky.
+//
+// Lo sticky non funziona se un contenitore che racchiude la riga ha
+// Overflow "nascosto" (Avanzate o Layout nell'editor): lasciarlo predefinito.
+
+$etichetta: map.get($text-styles, "etichetta");
+
+// Elenco e righe a specificità (0,2,0) con :where(): gap e padding
+// impostati nell'editor sui contenitori vincono.
+$elenco: ":where(body.has-design-system #{$pagina}) .e-con.elenco-numerato";
+$riga-default: ":where(body.has-design-system #{$pagina} .elenco-numerato) > .e-con.e-con";
+
+// Righe e loro elementi a stile fisso: battono le regole dei widget di
+// Elementor e la scala dei titoli (h2, h3, …).
+$riga: "body.has-design-system :where(#{$pagina}) .elenco-numerato > .e-con";
+
+// Righe una sotto l'altra, attaccate: lo stacco lo danno padding e divisori.
+#{$elenco} {
+  --gap: 0px 0px;
+  --row-gap: 0px;
+}
+
+// Riga da 44 sopra e sotto a 1920, come le righe dell'accordion.
+#{$riga-default} {
+  --padding-top: var(--theme-accordion-row);
+  --padding-bottom: var(--theme-accordion-row);
+}
+
+#{$riga} {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--theme-text-gap) 0;
+  border-block-start: var(--theme-border-width) solid currentColor;
+  counter-increment: elenco-voce;
+
+  > * {
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+  }
+
+  // Titolo: etichetta con il numero "01." davanti, in una colonna da 90.
+  // Interlinea 1.2 come l'accordion su tablet e mobile, dove i titoli lunghi
+  // vanno a capo (da desktop quella del testo accanto, vedi sotto).
+  > .elementor-widget-heading:first-child .elementor-heading-title {
+    display: flex;
+    color: inherit;
+    @include text-style("etichetta");
+    line-height: 1.2;
+
+    &::before {
+      content: counter(elenco-voce, decimal-leading-zero) ".";
+      flex: 0 0 var(--theme-accordion-index);
+    }
+  }
+
+  // Testo: rientra fino al titolo, dopo il numero.
+  > :not(:first-child) {
+    padding-inline-start: var(--theme-accordion-index);
+  }
+}
+
+body.has-design-system :where(#{$pagina}) .elenco-numerato {
+  counter-reset: elenco-voce;
+}
+
+// Da desktop: due colonne, titolo sticky.
+@media (min-width: #{$bp-tablet-max + 1px}) {
+  #{$riga} {
+    grid-template-columns: var(--theme-accordion-split) minmax(0, 1fr);
+    gap: 0;
+
+    > :first-child {
+      position: sticky;
+      // Dalla cima della finestra lo stesso stacco che ha dal divisore (44 a
+      // 1920), più la barra di WordPress quando si è collegati.
+      top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--theme-accordion-row));
+      padding-inline-end: var(--theme-space-32);
+    }
+
+    // Interlinea del paragrafo (1.32, come l'etichetta nel mockup): la prima
+    // riga del titolo e quella del testo accanto hanno la stessa linea di base.
+    > .elementor-widget-heading:first-child .elementor-heading-title {
+      line-height: map.get($etichetta, lh);
+    }
+
+    > :not(:first-child) {
+      padding-inline-start: 0;
+    }
+  }
+}
