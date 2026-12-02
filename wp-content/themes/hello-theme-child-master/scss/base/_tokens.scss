@@ -53,19 +53,15 @@
   //                   paragrafo), 32 (20 su mobile).
   // I due gap non sono applicati in automatico: si usano nel campo Gap dei
   // contenitori, es. var(--theme-content-gap).
-  // - accordion-row:  padding verticale di una riga di accordion chiusa:
-  //                   righe da 110 con il titolo a 22 → 44 sopra e sotto.
-  // - accordion-index: colonna del numero "01." prima del titolo, 90.
-  // - accordion-split: dove inizia il testo di una voce aperta, accanto al
-  //                   titolo: 931 su 1640 di contenuto (x 1071 a 1920).
+  // - accordion-row:  padding verticale delle righe dell'elenco numerato
+  //                   (righe da 110 con il titolo a 22 → 44 sopra e sotto),
+  //                   usato nell'editor e come stacco di colonna-sticky.
   --theme-section-gutter:  #{fluid(20px, 140px)};
   --theme-gutter-outer:    #{fluid(20px, 72px)};
   --theme-section-space:   #{fluid(64px, 120px)};
   --theme-content-gap:     #{fluid(40px, 96px)};
   --theme-text-gap:        #{fluid(20px, 32px)};
   --theme-accordion-row:   #{fluid(20px, 44px)};
-  --theme-accordion-index: #{fluid(48px, 90px)};
-  --theme-accordion-split: 56.75%;
   // Rientro dei titoli a scalare (classi rientro / rientro-a-capo, sezione
   // contatti): nel mockup 105 per la seconda riga del titolo e 98 per il
   // testo sotto (a occhio le lettere si allineano), qui 100; ~1em del

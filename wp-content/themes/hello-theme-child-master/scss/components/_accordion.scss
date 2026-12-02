@@ -1,4 +1,3 @@
-@use "sass:map";
 @use "../abstracts" as *;
 
 // ─── Accordion ────────────────────────────────────────────────────────────────
@@ -12,11 +11,6 @@
 // - Base (es. FAQ): domanda in paragrafo-forte, riga da 1 interlinea sopra e
 //   sotto, risposta sotto la domanda, divisori sopra ogni voce e sotto
 //   l'ultima. I divisori prendono il colore del titolo.
-// - Classe "accordion-numerato" (Avanzate → Classi CSS): righe da 110, titolo
-//   in etichetta con il numero "01." in una colonna da 90 (contato dal CSS:
-//   non scriverlo nel titolo), divisori solo sopra le voci. Da desktop il
-//   testo della voce aperta sta accanto al titolo, dal 56.75% della
-//   larghezza; su tablet e mobile sotto il titolo, allineato al testo.
 //
 // Indicatore: in fondo alla riga del titolo un cerchio da 30 (come le
 // pillole) con un "+", disegnato dal CSS (le icone del widget sono nascoste).
@@ -33,8 +27,6 @@ $acc: "body.has-design-system :where(#{$pagina}) .elementor-widget-n-accordion";
 // Il contenitore della voce: :where() tiene la specificità a (0,2,0), così
 // un padding impostato nell'editor sul contenitore vince.
 $acc-voce: ":where(body.has-design-system #{$pagina} .elementor-widget-n-accordion .e-n-accordion-item) > .e-con.e-con";
-
-$etichetta: map.get($text-styles, "etichetta");
 
 // Colori: hover e aperto uguali al normale, così basta impostare il colore
 // Normale nell'editor (che vince su questo default).
@@ -152,72 +144,5 @@ $etichetta: map.get($text-styles, "etichetta");
   from {
     opacity: 0;
     transform: translateY(var(--theme-space-8));
-  }
-}
-
-// ─── Variante numerata ───────────────────────────────────────────────────────
-
-#{$acc}.accordion-numerato {
-  // Altezza del titolo a interlinea 1: serve sotto per allineare il testo.
-  --acc-titolo: #{fluid(map.get($etichetta, mobile), map.get($etichetta, size))};
-
-  .e-n-accordion {
-    counter-reset: acc-voce;
-  }
-
-  .e-n-accordion-item {
-    counter-increment: acc-voce;
-
-    &:last-child {
-      border-block-end: 0;
-    }
-  }
-
-  // Interlinea 1.2 per i titoli lunghi che vanno a capo su tablet e mobile;
-  // da desktop 1 (sotto), riga da 110.
-  .e-n-accordion-item-title {
-    padding: var(--theme-accordion-row) 0;
-    @include text-style("etichetta");
-    line-height: 1.2;
-  }
-
-  .e-n-accordion-item-title-header::before {
-    content: counter(acc-voce, decimal-leading-zero) ".";
-    flex: 0 0 var(--theme-accordion-index);
-  }
-}
-
-:where(body.has-design-system #{$pagina} .elementor-widget-n-accordion.accordion-numerato .e-n-accordion-item) > .e-con.e-con {
-  --padding-bottom: var(--theme-accordion-row);
-  --padding-left: var(--theme-accordion-index);
-}
-
-// Da desktop: titolo a sinistra, testo accanto. Il JS di Elementor apre la
-// voce fino ad "altezza titolo + altezza contenuto", come se il testo stesse
-// sotto: per arrivare all'altezza giusta il contenitore resta più basso del
-// testo di quanto è alto il titolo, e il primo elemento sale della stessa
-// misura (margine negativo). Il testo parte così alla riga del titolo, con
-// la prima riga allineata (0.16em: metà dell'interlinea in più del
-// paragrafo, 1.32).
-@media (min-width: #{$bp-tablet-max + 1px}) {
-  #{$acc}.accordion-numerato {
-    .e-n-accordion-item-title {
-      width: var(--theme-accordion-split);
-      padding-inline-end: var(--theme-space-32);
-      line-height: 1;
-    }
-
-    .e-n-accordion-item > .e-con {
-      width: auto;
-      margin-inline-start: var(--theme-accordion-split);
-    }
-
-    .e-n-accordion-item > .e-con > :first-child {
-      margin-block-start: calc(-1 * (var(--theme-accordion-row) + var(--acc-titolo)) - 0.16em);
-    }
-  }
-
-  :where(body.has-design-system #{$pagina} .elementor-widget-n-accordion.accordion-numerato .e-n-accordion-item) > .e-con.e-con {
-    --padding-left: 0px;
   }
 }
