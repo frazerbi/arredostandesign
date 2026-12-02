@@ -185,10 +185,17 @@ $documento: ":is(#{$pagina}, #{$pagina} .elementor):not(.e-loop-item)";
 //   query e la linea è larga 100cqw.
 // - Da ferma la linea sta 24px sotto la cima della finestra (o della barra
 //   di WordPress), --sticky-bordo-spazio: a filo del bordo del browser non
-//   si vedeva (scelta 2026-12-02). Nei 24px sopra scorre il testo. La
-//   colonna si ferma più in basso dello stesso spazio più un bordo.
-// - Colore: quello del testo della colonna (currentColor); per un altro
-//   colore, --sticky-bordo-colore.
+//   si vedeva (scelta 2026-12-02). La colonna si ferma più in basso dello
+//   stesso spazio più un bordo.
+// - Il testo passa sotto la linea e sopra non si vede (scelta 2026-12-02):
+//   il ::after copre anche i 24px sopra la linea con il fondo della pagina,
+//   --sticky-bordo-fondo (default --theme-bg-default; su una sezione con un
+//   altro Sfondo va impostato uguale). z-index 1 sulla colonna: senza, il
+//   testo (i widget di Elementor sono position: relative e vengono dopo nel
+//   DOM) passerebbe sopra la fascia. Da ferma la fascia sta nello spazio
+//   sotto la riga precedente, vuoto e dello stesso colore.
+// - Colore della linea: quello del testo della colonna (currentColor); per
+//   un altro colore, --sticky-bordo-colore.
 @media (min-width: #{$bp-mobile-max + 1px}) {
   :where(body.has-design-system #{$pagina}) .e-con:has(> .colonna-sticky.sticky-bordo) {
     container-type: inline-size;
@@ -196,16 +203,21 @@ $documento: ":is(#{$pagina}, #{$pagina} .elementor):not(.e-loop-item)";
 
   :where(body.has-design-system #{$pagina}) .colonna-sticky.sticky-bordo {
     --sticky-bordo: var(--theme-border-width);
+    --sticky-bordo-spazio-v: var(--sticky-bordo-spazio, var(--theme-space-24));
 
-    top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--sticky-bordo-spazio, var(--theme-space-24)) + var(--sticky-top, var(--theme-accordion-row)) + var(--sticky-bordo));
+    z-index: 1;
+    top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--sticky-bordo-spazio-v) + var(--sticky-top, var(--theme-accordion-row)) + var(--sticky-bordo));
 
     &::after {
       content: "";
       position: absolute;
-      top: calc(-1 * (var(--sticky-top, var(--theme-accordion-row)) + var(--sticky-bordo)));
+      top: calc(-1 * (var(--sticky-top, var(--theme-accordion-row)) + var(--sticky-bordo) + var(--sticky-bordo-spazio-v)));
       left: 0;
+      box-sizing: border-box;
       width: 100cqw;
-      border-block-start: var(--sticky-bordo) solid var(--sticky-bordo-colore, currentColor);
+      height: calc(var(--sticky-bordo-spazio-v) + var(--sticky-bordo));
+      border-block-end: var(--sticky-bordo) solid var(--sticky-bordo-colore, currentColor);
+      background: var(--sticky-bordo-fondo, var(--theme-bg-default));
       pointer-events: none;
     }
   }
