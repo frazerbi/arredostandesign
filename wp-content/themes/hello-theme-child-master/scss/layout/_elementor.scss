@@ -170,3 +170,41 @@ $documento: ":is(#{$pagina}, #{$pagina} .elementor):not(.e-loop-item)";
     align-self: flex-start;
   }
 }
+
+// Variante con il bordo: classe "sticky-bordo" insieme a colonna-sticky
+// (Classi CSS: "colonna-sticky sticky-bordo"). Con la colonna resta fermo
+// anche il bordo sopra la riga, a tutta larghezza della riga, in cima alla
+// finestra: la riga intera sembra fermarsi lì (bordo, stacco, titolo) mentre
+// il testo scorre sotto il bordo.
+// - La linea è un ::after della colonna (il ::before dei contenitori è lo
+//   sfondo sovrapposto di Elementor), alto quanto il bordo e messo sopra la
+//   colonna di --sticky-top + il bordo: da ferma copre esattamente il bordo
+//   della riga, se il Padding sopra della riga è uguale a --sticky-top
+//   (default var(--theme-accordion-row), come nell'elenco della pagina 4764).
+// - Larga quanto la riga: la riga diventa un contenitore per le container
+//   query e la linea è larga 100cqw.
+// - La colonna si ferma un bordo più in basso, così la linea arriva a filo
+//   della cima della finestra (o sotto la barra di WordPress).
+// - Colore: quello del testo della colonna (currentColor); per un altro
+//   colore, --sticky-bordo-colore.
+@media (min-width: #{$bp-mobile-max + 1px}) {
+  :where(body.has-design-system #{$pagina}) .e-con:has(> .colonna-sticky.sticky-bordo) {
+    container-type: inline-size;
+  }
+
+  :where(body.has-design-system #{$pagina}) .colonna-sticky.sticky-bordo {
+    --sticky-bordo: var(--theme-border-width);
+
+    top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--sticky-top, var(--theme-accordion-row)) + var(--sticky-bordo));
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: calc(-1 * (var(--sticky-top, var(--theme-accordion-row)) + var(--sticky-bordo)));
+      left: 0;
+      width: 100cqw;
+      border-block-start: var(--sticky-bordo) solid var(--sticky-bordo-colore, currentColor);
+      pointer-events: none;
+    }
+  }
+}
