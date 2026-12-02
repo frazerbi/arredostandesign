@@ -15,10 +15,12 @@ $olive-500:  #899369; // hover di link
 $lime-400:   #b6ed0a; // pillole (pulsanti, voci di menu attive)
 $green-300:  #aece61;
 
-// Il mockup usa solo Helvetica Neue (55 Roman e 65 Medium). futura-pt Light
-// è il font dei titoli delle hero nelle altre pagine del sito: il cliente ha
-// chiesto lo stesso titolo anche qui (2026-12-02). Lo carica il kit Adobe
-// Fonts già incluso in ogni pagina (use.typekit.net).
+// Il mockup usa solo Helvetica Neue (55 Roman e 65 Medium). futura-pt è il
+// font dei titoli nelle altre pagine del sito: il cliente ha chiesto gli
+// stessi titoli anche qui (2026-12-02). Lo carica il kit Adobe Fonts già
+// incluso in ogni pagina (use.typekit.net/dnm3qdl), che ha solo i pesi 400 e
+// 700: il peso 300 impostato nei widget delle altre pagine si vede come 400
+// (Book), non c'è una Light.
 $font-sans:        "Helvetica Neue LT Std 55 Roman", sans-serif;
 $font-sans-medium: "Helvetica Neue LT Std 65 Medium", sans-serif;
 $font-display:     "futura-pt", sans-serif;
@@ -52,20 +54,16 @@ $container-max: 1640px;
 //                    quello del mockup (Helvetica 122.6/119): su richiesta del
 //                    cliente (2026-12-02) è uguale ai titoli delle hero delle
 //                    altre pagine (es. 50c6b57 in allestimenti-fieristici):
-//                    futura-pt Light, interlinea 1, 90 / 80 (≤1366) / 70
+//                    futura-pt 300 (si vede 400, vedi sopra), interlinea 1,
+//                    90 / 80 (≤1366) / 70
 //                    (≤1200) / 60 (≤1024) / 35.2 (≤767, 2.2em);
 // - display-l:       titolo della sezione contatti ("DA UN'IDEA, A UNO
-//                    SPAZIO"), come nelle altre pagine (es. e87238a in home,
-//                    2026-12-02): futura-pt Light, interlinea 1, 84.8 (5.3em)
-//                    fino a 768, 41.6 (2.6em) su mobile. Nel mockup Helvetica
-//                    94.5/91.6;
-// - titolo-sezione:  titoli h2 ("DOMANDE FREQUENTI"): futura-pt Light come i
-//                    titoli delle altre pagine (2026-12-02), alla dimensione di
-//                    titolo-m del mockup (nelle altre pagine non c'è un
-//                    equivalente); interlinea 1 come gli altri titoli futura;
-// - sottotitolo:     "Parlaci del tuo progetto…" sotto il titolo dei
-//                    contatti, come nelle altre pagine (es. 0e1f18c in home):
-//                    32 (2em) con interlinea 1, 24 (1.5em) su mobile;
+//                    SPAZIO"), 94.5/91.6 nel mockup, qui 1.05. In futura-pt
+//                    come i titoli delle altre pagine, ma con dimensione, peso
+//                    e interlinea del mockup (scelta 2026-12-02: per ora solo
+//                    la famiglia);
+// - titolo-sezione:  titoli h2 ("DOMANDE FREQUENTI"): titolo-m con la
+//                    famiglia futura-pt, come display-l (2026-12-02);
 // - titolo-m:        il paragrafo d'apertura grande e
 //                    "Parlaci del tuo progetto", 51.5/50 nel mockup, qui 1.1;
 // - paragrafo-l:     apertura della sezione scura ("Trasformiamo gli eventi…"), 27/29 (1.075);
@@ -90,10 +88,8 @@ $container-max: 1640px;
 $text-styles: (
   "display-xl":      (family: $font-display,     weight: 300, size: 90px,  mobile: 35.2px, lh: 1, upper: true,
                       steps: (1366px: 80px, 1200px: 70px, 1024px: 60px)),
-  "display-l":       (family: $font-display,     weight: 300, size: 84.8px, mobile: 41.6px, lh: 1, upper: true,
-                      steps: (1200px: 60px, 880px: 84.8px)),
-  "titolo-sezione":  (family: $font-display,     weight: 300, size: 52px,  mobile: 28px, lh: 1, upper: true),
-  "sottotitolo":     (family: $font-sans,        weight: 400, size: 32px,  mobile: 24px, lh: 1, steps: ()),
+  "display-l":       (family: $font-display,     weight: 400, size: 94px,  mobile: 40px, lh: 1.05, upper: true),
+  "titolo-sezione":  (family: $font-display,     weight: 400, size: 52px,  mobile: 28px, lh: 1.1),
   "titolo-m":        (family: $font-sans,        weight: 400, size: 52px,  mobile: 28px, lh: 1.1),
   "paragrafo-l":     (family: $font-sans,        weight: 400, size: 27px,  mobile: 20px, lh: 1.075),
   "paragrafo":       (family: $font-sans,        weight: 400, size: 22px,  mobile: 17px, lh: 1.32),
