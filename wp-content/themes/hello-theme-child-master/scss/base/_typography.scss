@@ -6,8 +6,9 @@
 // widget con la tipografia impostata nell'editor vince ancora: per usare la
 // scala, lasciare vuota la Tipografia del widget (o mettere "Predefinito").
 // - h1: titolo della hero;
-// - h2: titoli di sezione ("DOMANDE FREQUENTI"); per "DA UN'IDEA, A UNO
-//   SPAZIO", più grande, classe .ts-display-l;
+// - h2: titoli di sezione ("DOMANDE FREQUENTI"), futura-pt come i titoli
+//   delle altre pagine; per "DA UN'IDEA, A UNO SPAZIO", più grande, classe
+//   .ts-display-l;
 // - h3: aperture ("Trasformiamo gli eventi…");
 // - h4–h6: sottotitoli e domande FAQ.
 body.has-design-system :where(#{$pagina}) {
@@ -16,7 +17,7 @@ body.has-design-system :where(#{$pagina}) {
   }
 
   h1 { @include text-style("display-xl"); }
-  h2 { @include text-style("titolo-m"); }
+  h2 { @include text-style("titolo-sezione"); }
   h3 { @include text-style("paragrafo-l"); }
   h4, h5, h6 { @include text-style("paragrafo-forte"); }
 
