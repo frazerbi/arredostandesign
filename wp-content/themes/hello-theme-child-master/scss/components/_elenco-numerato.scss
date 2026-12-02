@@ -2,115 +2,106 @@
 @use "../abstracts" as *;
 
 // ─── Elenco numerato ─────────────────────────────────────────────────────────
-// Le voci dell'accordion numerato, tutte aperte, fatte con contenitori
-// (sezione "Quali eventi aziendali allestiamo", al posto del widget
-// accordion 838dce1). Stile fisso, come gli accordion: come le righe
-// dell'accordion-numerato (numero "01." in una colonna da 90, titolo in
-// etichetta, divisore sopra ogni voce), ma senza apertura e chiusura.
+// Voci sempre aperte, fatte con contenitori, con il titolo che resta fermo
+// mentre scorre il testo accanto (sezione "Quali eventi aziendali
+// allestiamo", al posto dell'accordion numerato 838dce1, 2026-12-02).
 //
 // Struttura nell'editor:
 //   contenitore con classe "elenco-numerato" (Avanzate → Classi CSS)
-//   └─ una riga per voce: contenitore, Larghezza piena, senza classi
-//      ├─ widget Titolo (il titolo della voce, senza numero: lo conta il CSS)
-//      └─ widget Editor di testo, o un contenitore se a destra servono più
-//         elementi (testo + pulsante, …)
-// Ogni riga ha esattamente due elementi: a sinistra il titolo, a destra il
-// resto.
+//   └─ una riga per voce: contenitore, Direzione riga
+//      ├─ colonna sinistra: contenitore con il widget Titolo (o il widget
+//      │  Titolo da solo). Nel titolo niente numero: "01." lo conta il CSS.
+//      └─ colonna destra: contenitore con l'Editor di testo (e altro)
+//   Altri elementi dell'elenco che non sono contenitori (es. un paragrafo
+//   d'apertura) restano fuori dal conteggio.
 //
-// Da desktop (oltre 1024) il testo sta accanto al titolo, dal 56.75% della
-// riga come nell'accordion, e il titolo resta fermo in alto (sticky) mentre
-// il testo scorre, finché la riga non finisce. Su tablet e mobile il testo
-// va sotto il titolo, allineato al testo del titolo dopo il numero, e
-// niente sticky.
+// Restano all'editor, da desktop (oltre 1024): la Direzione delle righe e
+// la Larghezza delle due colonne (es. 40% / 60%). Qui: divisore sopra ogni
+// riga, padding della riga (44 a 1920, un Padding dell'editor vince), il
+// titolo in etichetta con il numero in una colonna da 90, e la colonna
+// sinistra sticky: resta in alto mentre scorre il testo, finché la riga non
+// finisce. Su tablet e mobile, stile fisso: colonne una sotto l'altra, testo
+// sotto il titolo allineato dopo il numero, niente sticky.
 //
-// Lo sticky non funziona se un contenitore che racchiude la riga ha
-// Overflow "nascosto" (Avanzate o Layout nell'editor): lasciarlo predefinito.
+// Le righe stanno attaccate (Gap dell'elenco vuoto = 0). Lo sticky non
+// funziona se un contenitore attorno alla riga ha Overflow "nascosto", e non
+// va attivato anche lo Sticky degli Effetti di movimento di Elementor.
 
 $etichetta: map.get($text-styles, "etichetta");
 
-// Elenco e righe a specificità (0,2,0) con :where(): gap e padding
-// impostati nell'editor sui contenitori vincono.
-$elenco: ":where(body.has-design-system #{$pagina}) .e-con.elenco-numerato";
+// Valori di default a specificità (0,2,0) con :where(): quelli impostati
+// nell'editor vincono.
+$elenco-default: ":where(body.has-design-system #{$pagina}) .e-con.elenco-numerato";
 $riga-default: ":where(body.has-design-system #{$pagina} .elenco-numerato) > .e-con.e-con";
 
-// Righe e loro elementi a stile fisso: battono le regole dei widget di
-// Elementor e la scala dei titoli (h2, h3, …).
+// Stile fisso: batte le regole di Elementor e la scala dei titoli (h3, …).
 $riga: "body.has-design-system :where(#{$pagina}) .elenco-numerato > .e-con";
 
-// Righe una sotto l'altra, attaccate: lo stacco lo danno padding e divisori.
-#{$elenco} {
+#{$elenco-default} {
   --gap: 0px 0px;
   --row-gap: 0px;
 }
 
-// Riga da 44 sopra e sotto a 1920, come le righe dell'accordion.
 #{$riga-default} {
   --padding-top: var(--theme-accordion-row);
   --padding-bottom: var(--theme-accordion-row);
-}
-
-#{$riga} {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-  gap: var(--theme-text-gap) 0;
-  border-block-start: var(--theme-border-width) solid currentColor;
-  counter-increment: elenco-voce;
-
-  > * {
-    width: auto;
-    min-width: 0;
-    max-width: none;
-    margin: 0;
-  }
-
-  // Titolo: etichetta con il numero "01." davanti, in una colonna da 90.
-  // Interlinea 1.2 come l'accordion su tablet e mobile, dove i titoli lunghi
-  // vanno a capo (da desktop quella del testo accanto, vedi sotto).
-  > .elementor-widget-heading:first-child .elementor-heading-title {
-    display: flex;
-    color: inherit;
-    @include text-style("etichetta");
-    line-height: 1.2;
-
-    &::before {
-      content: counter(elenco-voce, decimal-leading-zero) ".";
-      flex: 0 0 var(--theme-accordion-index);
-    }
-  }
-
-  // Testo: rientra fino al titolo, dopo il numero.
-  > :not(:first-child) {
-    padding-inline-start: var(--theme-accordion-index);
-  }
 }
 
 body.has-design-system :where(#{$pagina}) .elenco-numerato {
   counter-reset: elenco-voce;
 }
 
-// Da desktop: due colonne, titolo sticky.
-@media (min-width: #{$bp-tablet-max + 1px}) {
-  #{$riga} {
-    grid-template-columns: var(--theme-accordion-split) minmax(0, 1fr);
-    gap: 0;
+#{$riga} {
+  border-block-start: var(--theme-border-width) solid currentColor;
+  counter-increment: elenco-voce;
 
-    > :first-child {
-      position: sticky;
-      // Dalla cima della finestra lo stesso stacco che ha dal divisore (44 a
-      // 1920), più la barra di WordPress quando si è collegati.
-      top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--theme-accordion-row));
-      padding-inline-end: var(--theme-space-32);
+  // Titolo: etichetta con "01." davanti, in una colonna da 90 (il titolo
+  // che va a capo resta allineato dopo il numero). Interlinea del paragrafo
+  // (1.32): accanto al testo, le prime righe hanno la stessa linea di base.
+  > :first-child .elementor-heading-title {
+    display: flex;
+    color: inherit;
+    @include text-style("etichetta");
+
+    &::before {
+      content: counter(elenco-voce, decimal-leading-zero) ".";
+      flex: 0 0 var(--theme-accordion-index);
     }
+  }
+}
 
-    // Interlinea del paragrafo (1.32, come l'etichetta nel mockup): la prima
-    // riga del titolo e quella del testo accanto hanno la stessa linea di base.
-    > .elementor-widget-heading:first-child .elementor-heading-title {
-      line-height: map.get($etichetta, lh);
+// Da desktop: colonna sinistra sticky. Dalla cima della finestra lo stesso
+// stacco che ha dal divisore, più la barra di WordPress quando si è
+// collegati. align-self: senza, la colonna si allungherebbe quanto la riga
+// e non avrebbe dove scorrere.
+@media (min-width: #{$bp-tablet-max + 1px}) {
+  #{$riga} > :first-child {
+    position: sticky;
+    top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--theme-accordion-row));
+    align-self: flex-start;
+    padding-inline-end: var(--theme-space-32);
+  }
+}
+
+// Tablet e mobile: una colonna, testo sotto il titolo.
+@media (max-width: $bp-tablet-max) {
+  #{$riga} {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: var(--theme-text-gap);
+
+    > * {
+      width: 100%;
+      max-width: none;
     }
 
     > :not(:first-child) {
-      padding-inline-start: 0;
+      padding-inline-start: var(--theme-accordion-index);
     }
+  }
+
+  // Interlinea 1.2 come l'accordion: i titoli lunghi vanno a capo.
+  #{$riga} > :first-child .elementor-heading-title {
+    line-height: 1.2;
   }
 }
