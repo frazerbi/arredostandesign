@@ -12,7 +12,16 @@
   @if $important { $imp: !important; }
   font-family: map.get($s, family) #{$imp};
   font-weight: map.get($s, weight) #{$imp};
-  font-size: fluid(map.get($s, mobile), map.get($s, size)) #{$imp};
+  $steps: map.get($s, steps);
+  @if $steps {
+    font-size: map.get($s, size) #{$imp};
+    @each $bp, $size in $steps {
+      @media (max-width: $bp) { font-size: $size #{$imp}; }
+    }
+    @media (max-width: $bp-mobile-max) { font-size: map.get($s, mobile) #{$imp}; }
+  } @else {
+    font-size: fluid(map.get($s, mobile), map.get($s, size)) #{$imp};
+  }
   line-height: map.get($s, lh) #{$imp};
   letter-spacing: (map.get($s, tracking) or 0) #{$imp};
   @if map.get($s, upper) { text-transform: uppercase #{$imp}; }

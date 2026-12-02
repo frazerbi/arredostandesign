@@ -27,10 +27,12 @@ body.has-design-system :where(#{$pagina}) :is(.ingresso, .ingresso-maschera) {
   // Uscita esponenziale: veloce all'inizio, si posa piano.
   --ingresso-curva: cubic-bezier(0.16, 1, 0.3, 1);
   // Distanza della linea della maschera dal fondo del box, in em del titolo.
-  // Con interlinea 1.05 la linea di base dell'ultima riga sta a 0.31em
-  // (1920) – 0.33em (390) dal fondo, misurato: 0.3em la lascia ~1px sotto,
-  // così le curve di O e C, che scendono appena sotto la base, non si tagliano.
-  --ingresso-linea: 0.3em;
+  // Con futura-pt a interlinea 1 (display-xl) la linea di base dell'ultima
+  // riga sta a 0.163–0.171em (≥800) – 0.176em (390) dal fondo, misurato:
+  // 0.15em la lascia ~1px sotto, così le curve di O e C, che scendono appena
+  // sotto la base, non si tagliano. Se cambia il font o l'interlinea del
+  // titolo, va rimisurata.
+  --ingresso-linea: 0.15em;
 }
 
 @for $i from 1 through 4 {

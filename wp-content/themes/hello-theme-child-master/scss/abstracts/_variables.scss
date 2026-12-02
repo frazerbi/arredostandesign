@@ -15,10 +15,13 @@ $olive-500:  #899369; // hover di link
 $lime-400:   #b6ed0a; // pillole (pulsanti, voci di menu attive)
 $green-300:  #aece61;
 
-// Il mockup usa solo Helvetica Neue (55 Roman e 65 Medium): futura-pt del Kit
-// non compare, quindi qui non c'è.
+// Il mockup usa solo Helvetica Neue (55 Roman e 65 Medium). futura-pt Light
+// è il font dei titoli delle hero nelle altre pagine del sito: il cliente ha
+// chiesto lo stesso titolo anche qui (2026-12-02). Lo carica il kit Adobe
+// Fonts già incluso in ogni pagina (use.typekit.net).
 $font-sans:        "Helvetica Neue LT Std 55 Roman", sans-serif;
 $font-sans-medium: "Helvetica Neue LT Std 65 Medium", sans-serif;
+$font-display:     "futura-pt", sans-serif;
 
 // Larghezze della finestra tra cui scalano le misure fluide: da mobile alla
 // tavola del mockup (1920). A 1440 i valori stanno a ~70% del percorso.
@@ -36,17 +39,29 @@ $container-max: 1640px;
 // Stili di testo: dimensione a 1920 / a 375, interlinea, peso.
 // Misure e interlinee desktop lette dal PDF; le dimensioni mobile non ci sono
 // (manca la tavola mobile): proposta da verificare.
+// Di norma la dimensione scala fluida da mobile a 1920. Con "steps" va invece
+// a gradini sui breakpoint di Elementor, come i widget delle altre pagine:
+// "size" sopra il primo breakpoint, poi un valore per ogni larghezza massima
+// elencata, "mobile" fino a $bp-mobile-max.
 // Interlinee dei titoli più larghe del mockup (0.97, giudicato troppo stretto,
 // 2026-11-26). In Helvetica Neue LT Std l'ascendente del font è 0.71em, pari
 // all'altezza delle maiuscole, ma le lettere tonde arrivano a 0.731em: sotto
 // 1.05 le maiuscole escono dalla riga in alto; in minuscolo a 0.97 tra
 // discendenti e ascendenti di righe vicine restano 0.05em.
-// - display-xl:      titolo della hero ("DAL CONCEPT ALL'EVENTO"), 122.6/119 nel mockup, qui 1.05;
+// - display-xl:      titolo della hero ("DAL CONCEPT ALL'EVENTO"). Non è più
+//                    quello del mockup (Helvetica 122.6/119): su richiesta del
+//                    cliente (2026-12-02) è uguale ai titoli delle hero delle
+//                    altre pagine (es. 50c6b57 in allestimenti-fieristici):
+//                    futura-pt Light, interlinea 1, 90 / 80 (≤1366) / 70
+//                    (≤1200) / 60 (≤1024) / 35.2 (≤767, 2.2em);
 // - display-l:       titolo della sezione contatti ("DA UN'IDEA, A UNO SPAZIO"), 94.5/91.6 nel mockup, qui 1.05;
 // - titolo-m:        "DOMANDE FREQUENTI", il paragrafo d'apertura grande e
 //                    "Parlaci del tuo progetto", 51.5/50 nel mockup, qui 1.1;
 // - paragrafo-l:     apertura della sezione scura ("Trasformiamo gli eventi…"), 27/29 (1.075);
 // - paragrafo:       testo corrente, 22/29;
+// - paragrafo-hero:  testo accanto al titolo della hero, come nelle altre
+//                    pagine (tipografia globale c7b1d46 del Kit): 20 con
+//                    interlinea 1em, 17.6 (1.1em) su mobile (2026-12-02);
 // - paragrafo-forte: sottotitoli dentro gli accordion e domande FAQ, 65 Medium 22/29;
 // - etichetta:       titoli degli accordion, etichette di sezione, campi del
 //                    form, 22 maiuscolo; su mobile 18, non 16: nel mockup è
@@ -62,11 +77,13 @@ $container-max: 1640px;
 // - menu:            voci del menu, ~15 maiuscolo (vettorializzate nel PDF,
 //                    misurate dal render).
 $text-styles: (
-  "display-xl":      (family: $font-sans,        weight: 400, size: 122px, mobile: 44px, lh: 1.05, upper: true),
+  "display-xl":      (family: $font-display,     weight: 300, size: 90px,  mobile: 35.2px, lh: 1, upper: true,
+                      steps: (1366px: 80px, 1200px: 70px, 1024px: 60px)),
   "display-l":       (family: $font-sans,        weight: 400, size: 94px,  mobile: 40px, lh: 1.05, upper: true),
   "titolo-m":        (family: $font-sans,        weight: 400, size: 52px,  mobile: 28px, lh: 1.1),
   "paragrafo-l":     (family: $font-sans,        weight: 400, size: 27px,  mobile: 20px, lh: 1.075),
   "paragrafo":       (family: $font-sans,        weight: 400, size: 22px,  mobile: 17px, lh: 1.32),
+  "paragrafo-hero":  (family: $font-sans,        weight: 400, size: 20px,  mobile: 17.6px, lh: 1, steps: ()),
   "paragrafo-forte": (family: $font-sans-medium, weight: 400, size: 22px,  mobile: 17px, lh: 1.32),
   "etichetta":       (family: $font-sans,        weight: 400, size: 22px,  mobile: 18px, lh: 1.32, upper: true),
   "nota":            (family: $font-sans,        weight: 400, size: 17px,  mobile: 14px, lh: 1.2),

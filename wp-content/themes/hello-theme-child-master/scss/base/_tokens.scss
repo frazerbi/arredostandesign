@@ -114,4 +114,5 @@
   // nomi con numeri ("… 55 Roman").
   --theme-font-sans:        #{meta.inspect($font-sans)};
   --theme-font-sans-medium: #{meta.inspect($font-sans-medium)};
+  --theme-font-display:     #{meta.inspect($font-display)};
 }

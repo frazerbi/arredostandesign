@@ -24,6 +24,13 @@ body.has-design-system :where(#{$pagina}) {
   // hero): testo corrente, non l'interlinea 1 dei titoli di Elementor.
   // Con una classe .ts-* vince la classe.
   p.elementor-heading-title { @include text-style("paragrafo"); }
+
+  // Testo della hero (sezione con classe sezione-hero), Titolo con tag "p" o
+  // Editor di testo: come il testo delle hero nelle altre pagine (richiesta
+  // del cliente, 2026-12-02), non il testo corrente del mockup.
+  .sezione-hero :is(p.elementor-heading-title, .elementor-widget-text-editor) {
+    @include text-style("paragrafo-hero");
+  }
 }
 
 // Classi opzionali da aggiungere in Elementor (Avanzate → Classi CSS):
