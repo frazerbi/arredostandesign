@@ -183,8 +183,10 @@ $documento: ":is(#{$pagina}, #{$pagina} .elementor):not(.e-loop-item)";
 //   (default var(--theme-accordion-row), come nell'elenco della pagina 4764).
 // - Larga quanto la riga: la riga diventa un contenitore per le container
 //   query e la linea è larga 100cqw.
-// - La colonna si ferma un bordo più in basso, così la linea arriva a filo
-//   della cima della finestra (o sotto la barra di WordPress).
+// - Da ferma la linea sta 24px sotto la cima della finestra (o della barra
+//   di WordPress), --sticky-bordo-spazio: a filo del bordo del browser non
+//   si vedeva (scelta 2026-12-02). Nei 24px sopra scorre il testo. La
+//   colonna si ferma più in basso dello stesso spazio più un bordo.
 // - Colore: quello del testo della colonna (currentColor); per un altro
 //   colore, --sticky-bordo-colore.
 @media (min-width: #{$bp-mobile-max + 1px}) {
@@ -195,7 +197,7 @@ $documento: ":is(#{$pagina}, #{$pagina} .elementor):not(.e-loop-item)";
   :where(body.has-design-system #{$pagina}) .colonna-sticky.sticky-bordo {
     --sticky-bordo: var(--theme-border-width);
 
-    top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--sticky-top, var(--theme-accordion-row)) + var(--sticky-bordo));
+    top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--sticky-bordo-spazio, var(--theme-space-24)) + var(--sticky-top, var(--theme-accordion-row)) + var(--sticky-bordo));
 
     &::after {
       content: "";
