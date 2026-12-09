@@ -1,0 +1,83 @@
+@use "../abstracts" as *;
+
+// ─── Carosello ────────────────────────────────────────────────────────────────
+// Widget Carosello di immagini di Elementor usato come fascia foto (al posto
+// della fascia-foto sotto la hero): classe "carosello-fascia" sul widget
+// (Avanzate → Classi CSS). Stile fisso, come pulsanti e form: le
+// impostazioni Stile del widget su immagini e navigazione non contano.
+// Restano all'editor le impostazioni del carosello (autoplay, velocità,
+// pausa, loop) e Navigazione = Punti, Posizione = Interna.
+//
+// - Altezza: --theme-altezza-fascia (base/_tokens.scss), la stessa della
+//   fascia foto; le foto la riempiono ritagliate (object-fit: cover), così
+//   l'altezza non cambia da una foto all'altra.
+// - Punti: pallini bianchi semitrasparenti, quello attivo lime e allungato a
+//   pillola. Ogni punto è largo 8 ma tocca/clicca in 24 × 32 (passo 24, area
+//   minima WCAG 2.5.8). Un'ombra leggera li tiene leggibili sulle foto
+//   chiare.
+
+$car: "body.has-design-system :where(#{$pagina}) .elementor-widget-image-carousel.carosello-fascia";
+
+#{$car} .swiper-slide-inner {
+  margin: 0;
+}
+
+#{$car} .swiper-slide-image {
+  display: block !important;
+  width: 100% !important;
+  height: var(--theme-altezza-fascia) !important;
+  object-fit: cover;
+}
+
+#{$car} .swiper-pagination.swiper-pagination-horizontal {
+  bottom: var(--theme-space-24) !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  filter: drop-shadow(0 0 4px rgb(0 0 0 / 0.35));
+  pointer-events: none;     // la barra intera non blocca il trascinamento
+}
+
+#{$car} .swiper-pagination .swiper-pagination-bullet {
+  position: relative;
+  width: 8px !important;
+  height: 8px !important;
+  margin: 0 8px !important;
+  border-radius: var(--theme-radius-pill);
+  background: rgb(255 255 255 / 0.6) !important;
+  opacity: 1 !important;
+  pointer-events: auto;
+  transition: width 0.3s ease, background-color 0.3s ease;
+
+  // Area di tocco: 24 × 32 attorno al punto, contigua a quella dei vicini.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -12px -8px;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      background: var(--theme-white) !important;
+    }
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+#{$car} .swiper-pagination .swiper-pagination-bullet-active {
+  width: 32px !important;
+  background: var(--theme-accent) !important;
+
+  @media (hover: hover) {
+    &:hover {
+      background: var(--theme-accent) !important;
+    }
+  }
+}
