@@ -5,7 +5,7 @@ Description: Hello Elementor Child is a child theme of Hello Elementor, created 
 Author: Elementor Team
 Author URI: https://elementor.com/
 Template: hello-elementor
-Version: 1.0.1575
+Version: 1.0.1576
 Text Domain: hello-elementor-child
 License: GNU General Public License v3 or later.
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -25,6 +25,11 @@ Tags: flexible-header, custom-colors, custom-menu, custom-logo, editor-style, fe
 
 .wpml-ls-legacy-dropdown-click .wpml-ls-display {
 	display: none;
+}
+
+/* WPML sets vertical-align: middle, which lifts IT off the menu baseline */
+.wpml-ls-legacy-dropdown-click .wpml-ls-native {
+	vertical-align: baseline;
 }
 
 .wpml-ls-legacy-dropdown-click .wpml-ls-item-toggle,
