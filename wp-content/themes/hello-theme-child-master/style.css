@@ -5,7 +5,7 @@ Description: Hello Elementor Child is a child theme of Hello Elementor, created 
 Author: Elementor Team
 Author URI: https://elementor.com/
 Template: hello-elementor
-Version: 1.0.1574
+Version: 1.0.1575
 Text Domain: hello-elementor-child
 License: GNU General Public License v3 or later.
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -29,16 +29,20 @@ Tags: flexible-header, custom-colors, custom-menu, custom-logo, editor-style, fe
 
 .wpml-ls-legacy-dropdown-click .wpml-ls-item-toggle,
 .wpml-ls-legacy-dropdown-click .wpml-ls-link {
-	font-size: var(--n-menu-title-font-size);
-    line-height: var(--n-menu-title-line-height);
-    transition: all var(--n-menu-title-transition);
+	/* The --n-menu-* vars exist only inside the Menu widget: the fallbacks
+	   are the menu's own values (14.4px / 21.6px, 300ms, text color), so IT
+	   matches the items */
+	font-size: var(--n-menu-title-font-size, 0.9rem);
+    line-height: var(--n-menu-title-line-height, 1.5);
+    transition: all var(--n-menu-title-transition, 300ms);
 	font-weight: 500;
-	color: var(--n-menu-title-color-normal);
+	color: var(--n-menu-title-color-normal, var(--e-global-color-text));
 	text-transform: uppercase;
 	letter-spacing: 0.02em;
-	padding-bottom: .7rem;
+	/* Symmetric, so IT sits on the menu items' baseline */
+	padding-top: 0.85rem;
+	padding-bottom: 0.85rem;
     width: auto !important;
-    padding-top: 1rem;
     background: transparent;
 	min-width: 4.2rem;
 	border: none;
@@ -75,8 +79,12 @@ Tags: flexible-header, custom-colors, custom-menu, custom-logo, editor-style, fe
 #menu-portfolio,
 #menu-event-design {
 	align-self: center;
-	/* 30px tall like the mockup; 4px more on top than below centers the caps optically */
+	/* 30px tall like the mockup; 4px more on top than below centers the caps
+	   optically, and the pill moves up by half that so the text stays on the
+	   same baseline as the other items (translate, not transform: the hover
+	   float uses transform) */
 	padding: 0.375rem 1.3125rem 0.125rem;
+	translate: 0 -0.125rem;
 	border: 0;
 	border-radius: 999px;
 	background-color: var(--e-global-color-secondary);
