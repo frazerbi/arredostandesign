@@ -5,7 +5,7 @@ Description: Hello Elementor Child is a child theme of Hello Elementor, created 
 Author: Elementor Team
 Author URI: https://elementor.com/
 Template: hello-elementor
-Version: 1.0.1576
+Version: 1.0.1577
 Text Domain: hello-elementor-child
 License: GNU General Public License v3 or later.
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -167,6 +167,20 @@ Tags: flexible-header, custom-colors, custom-menu, custom-logo, editor-style, fe
 .e-loop__load-more.elementor-button-wrapper .elementor-button:focus {
 	background-color: transparent;
 	color: var(--e-global-color-04cf3b7);
+}
+
+/*
+	Mobile menu (header off-canvas widget): the panel is 100vh tall, which on
+	iOS Safari is the viewport with its toolbars hidden. With the toolbars
+	shown the bottom of the panel sits behind them and, since the panel isn't
+	taller than its own box, it can't be scrolled into view (e.g. Contatti
+	once the About accordion is open). Capping it at the dynamic viewport
+	height (100dvh) keeps the box inside the visible area, so its content
+	scrolls; overscroll-behavior stops the swipe from moving the page behind.
+*/
+body .elementor-widget-off-canvas .e-off-canvas__content {
+	height: min(var(--e-off-canvas-height), 100dvh);
+	overscroll-behavior: contain;
 }
 
 /*
