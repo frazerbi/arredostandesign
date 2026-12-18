@@ -5,7 +5,7 @@ Description: Hello Elementor Child is a child theme of Hello Elementor, created 
 Author: Elementor Team
 Author URI: https://elementor.com/
 Template: hello-elementor
-Version: 1.0.1573
+Version: 1.0.1574
 Text Domain: hello-elementor-child
 License: GNU General Public License v3 or later.
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -126,6 +126,12 @@ Tags: flexible-header, custom-colors, custom-menu, custom-logo, editor-style, fe
 	font-weight: 400;
 	line-height: 1.5;
 	text-transform: uppercase;
+	transition: transform 0.3s ease-out;
+}
+
+/* Same move-up as the menu items (Elementor's "Float" hover animation) */
+#menu-contatti .elementor-button:is(:hover, :focus, :active) {
+	transform: translateY(-8px);
 }
 
 /*
